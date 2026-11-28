@@ -40,7 +40,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
       // the products, the place and the year.
       title: 'Por El Deporte | Football, Friends, Key Biscayne',
       description:
-        'Preorder the official Por El Deporte jersey. Build your Home or Away kit, then browse original tees, caps and totes from our Key Biscayne club.',
+        'Original tees, caps, hoodies and totes from our Key Biscayne club. Our new Home and Away jerseys are in production. Preorders are closed.',
       url: origin || undefined,
       image:
         'https://cdn.shopify.com/s/files/1/0548/8492/5487/files/20241117_PorElDeporte_acajiga-26.jpg?v=1755707174&width=1200',
@@ -113,7 +113,6 @@ export async function loader({context}: Route.LoaderArgs) {
     .query(HOME_RAIL_QUERY, {
       variables: {
         handle: RAIL_COLLECTION_HANDLE,
-        jerseyHandle: JERSEY_HANDLE,
         first: 12,
       },
       cache: context.storefront.CacheShort(),
@@ -126,19 +125,17 @@ export async function loader({context}: Route.LoaderArgs) {
 
   return {
     railProducts: catalog.then((data) => data?.collection?.products.nodes ?? []),
-    jersey: catalog.then((data) => data?.jersey ?? null),
-    now: Date.now(),
   };
 }
 
 export default function Homepage() {
-  const {railProducts, jersey, now} = useLoaderData<typeof loader>();
+  const {railProducts} = useLoaderData<typeof loader>();
   return (
     <div className="pel-home">
       <TopMarquee />
       <Hero />
       <OrangeMarquee />
-      <JerseyFeature product={jersey} now={now} />
+      <JerseyFeature />
       <Suspense fallback={<ProductRailSkeleton />}>
         <Await resolve={railProducts} errorElement={null}>
           {(products) => <ProductRail products={products} />}
@@ -231,8 +228,8 @@ function OrangeMarquee() {
   const phrases = [
     {id: 'ship', text: 'Free Shipping on U.S. Orders'},
     {id: 'est', text: 'Est. 2014 Key Biscayne'},
-    {id: 'jersey', text: 'The Club Jersey · Preorder'},
-    {id: 'shipping', text: 'Jersey shipping date to be confirmed'},
+    {id: 'jersey', text: 'The Club Jersey · Coming Soon'},
+    {id: 'shipping', text: 'Jersey preorders are closed'},
   ];
   return <MarqueeRow items={phrases} variant="orange" sparkSize={16} />;
 }
@@ -297,7 +294,7 @@ function Hero() {
       </nav>
 
       <div className="pel-hero__content">
-        <p className="pel-hero__release">The new club jersey · Preorder</p>
+        <p className="pel-hero__release">The new club jersey · Coming soon</p>
         <h1 className="pel-hero__title">
           Football, Friends,
           <br />
@@ -305,17 +302,17 @@ function Hero() {
         </h1>
         <div className="pel-hero__lede">
           <p className="pel-hero__sub">
-            Our official jersey is here. Home or Away, short or long sleeve.
-            Made for everyone who makes this club.
+            Our new jerseys are in production. Home and Away, short and long
+            sleeve. Made for everyone who makes this club.
           </p>
           <div className="pel-cta-row">
             <Link to={`/products/${JERSEY_HANDLE}`} className="pel-btn">
-              Build your kit
+              See the jerseys
             </Link>
             <Link
               to={`/products/${JERSEY_HANDLE}`}
               className="pel-btn pel-btn--icon"
-              aria-label="Build your jersey kit"
+              aria-label="See the new club jerseys"
             >
               <svg
                 width="22"
@@ -356,20 +353,6 @@ function Hero() {
  * ---------------------------------------------------------------- */
 
 const HOME_RAIL_QUERY = `#graphql
-  fragment HomeJersey on Product {
-    priceRange {
-      minVariantPrice {
-        amount
-        currencyCode
-      }
-    }
-    startsAt: metafield(namespace: "preorder", key: "starts_at") {
-      value
-    }
-    shippingEstimate: metafield(namespace: "preorder", key: "shipping_estimate") {
-      value
-    }
-  }
   fragment HomeRailProduct on Product {
     id
     title
@@ -404,14 +387,10 @@ const HOME_RAIL_QUERY = `#graphql
   }
   query HomeRailProducts(
     $handle: String!
-    $jerseyHandle: String!
     $first: Int!
     $country: CountryCode
     $language: LanguageCode
   ) @inContext(country: $country, language: $language) {
-    jersey: product(handle: $jerseyHandle) {
-      ...HomeJersey
-    }
     collection(handle: $handle) {
       id
       title

@@ -1,24 +1,15 @@
-import {Suspense} from 'react';
-import {Await, Link} from 'react-router';
-import {Money} from '@shopify/hydrogen';
-import type {HomeJerseyFragment} from 'storefrontapi.generated';
+import {Link} from 'react-router';
 import {JerseyPhotos} from '~/components/product/JerseyPhotos';
 import {
-  JERSEY_HANDLE,
-  JERSEY_STYLES,
-  JERSEY_TITLE,
-  personalizationWindow,
+  JERSEY_HANDLE, JERSEY_STYLES, JERSEY_TITLE, PED_SOCKS_HANDLE,
 } from '~/lib/jersey';
 
-export function JerseyFeature({
-  product,
-  now,
-}: {
-  product: Promise<HomeJerseyFragment | null>;
-  now: number;
-}) {
+export function JerseyFeature() {
   return (
-    <section className="pel-jersey-feature" aria-labelledby="jersey-feature-title">
+    <section
+      className="pel-jersey-feature"
+      aria-labelledby="jersey-feature-title"
+    >
       <div className="pel-jersey-feature__media">
         <JerseyPhotos
           styles={[JERSEY_STYLES[0], JERSEY_STYLES[3]]}
@@ -40,50 +31,24 @@ export function JerseyFeature({
           their own way. We put a lot of love into this one.
         </p>
         <p className="pel-jersey-feature__styles">
-          Home or Away. Short or long sleeve. Make it yours.
+          Home and Away. Short and long sleeve. Designed by Sergio Gomez.
         </p>
-        <Suspense fallback={<JerseyDetails product={null} now={now} />}>
-          <Await resolve={product}>
-            {(jersey) => <JerseyDetails product={jersey} now={now} />}
-          </Await>
-        </Suspense>
+        <div className="pel-jersey-feature__details">
+          <p className="pel-jersey-feature__offer">
+            Coming soon · In production
+          </p>
+          <p className="pel-jersey-feature__shipping">
+            Preorders are closed. Thank you to everyone who ordered.
+          </p>
+        </div>
         <Link className="pel-btn-outline" to={`/products/${JERSEY_HANDLE}`}>
-          Build your kit <span aria-hidden="true">↗</span>
+          See the jerseys <span aria-hidden="true">↗</span>
         </Link>
+        <p className="pel-jersey-feature__shipping">
+          PED socks are still available.{' '}
+          <Link to={`/products/${PED_SOCKS_HANDLE}`}>Shop socks ↗</Link>
+        </p>
       </div>
     </section>
-  );
-}
-
-function JerseyDetails({
-  product,
-  now,
-}: {
-  product: HomeJerseyFragment | null;
-  now: number;
-}) {
-  const canPersonalize =
-    personalizationWindow(product?.startsAt?.value, now).status === 'open';
-
-  return (
-    <div className="pel-jersey-feature__details">
-      <p className="pel-jersey-feature__price">
-        {product && (
-          <>
-            <span>Jerseys from</span>
-            <Money data={product.priceRange.minVariantPrice} as="strong" />
-          </>
-        )}
-      </p>
-      <p className="pel-jersey-feature__offer">
-        {canPersonalize
-          ? 'Name + number included during launch week.'
-          : 'Jersey design by Sergio Gomez.'}
-      </p>
-      <p className="pel-jersey-feature__shipping">
-        Preorder ·{' '}
-        {product?.shippingEstimate?.value || 'Shipping date to be confirmed.'}
-      </p>
-    </div>
   );
 }

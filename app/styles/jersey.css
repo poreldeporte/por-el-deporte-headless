@@ -876,3 +876,53 @@ body:has(.jersey-kit-preview[open]) {
     height: 56px;
   }
 }
+
+/* The closed release keeps its gallery and replaces buying controls with status. */
+.jersey-coming-soon {
+  margin: 12px 0 20px;
+  color: var(--pel-orange-ink);
+  font: 650 clamp(30px, 3vw, 44px)/1.05 var(--font-display);
+  text-transform: uppercase;
+}
+.jersey-production {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: var(--border-width) solid var(--pel-ink);
+}
+.jersey-production__eyebrow {
+  margin: 0 0 8px;
+  color: var(--pel-orange-ink);
+  font: 700 12px/1.4 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.jersey-production h2 {
+  margin: 0 0 14px;
+  font: 650 28px/1.15 var(--font-display);
+  text-transform: uppercase;
+}
+.jersey-production > p:not(.jersey-production__eyebrow) {
+  margin: 0 0 16px;
+  font: 400 15px/1.7 var(--font-body);
+}
+.jersey-production .pel-pdp__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: auto;
+  margin-top: 8px;
+}
+.jersey-page--coming-soon .pel-pdp__info {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 60em) {
+  .jersey-page--coming-soon .pel-pdp__main {
+    grid-template-areas: 'intro' 'gallery' 'buy' 'facts';
+  }
+  .jersey-page--coming-soon .pel-pdp__info {
+    grid-template-columns: 1fr;
+  }
+  .jersey-production {
+    margin-top: 0;
+  }
+}

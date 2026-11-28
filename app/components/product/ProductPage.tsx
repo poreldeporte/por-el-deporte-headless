@@ -6,6 +6,7 @@ import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
 import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {swatchColor} from '~/lib/swatches';
+import {PED_SOCKS_HANDLE, socksQuote} from '~/lib/jersey';
 
 type Variant = ProductFragment['selectedOrFirstAvailableVariant'];
 
@@ -172,7 +173,8 @@ type Kind =
   | 'hat'
   | 'tote'
   | 'jersey'
-  | 'shorts';
+  | 'shorts'
+  | 'socks';
 function kindOf(title: string): Kind {
   const t = title.toLowerCase();
   // Order matters. A hooded long sleeve says both "hood" and "long sleeve", and
@@ -189,11 +191,13 @@ function kindOf(title: string): Kind {
   if (t.includes('tote')) return 'tote';
   if (t.includes('jersey') || t.includes('kit')) return 'jersey';
   if (t.includes('short')) return 'shorts';
+  if (t.includes('sock')) return 'socks';
   return 'tee';
 }
 
 /** Card 2: why you'll actually wear it. Short lines, not a wall of grey text. */
 const WEAR: Record<Kind, string[]> = {
+  socks: ['Orange island logo', 'Black or white', 'One size', 'Mix colors: any 3 pairs for $25'],
   tee: ['Heavyweight cotton that keeps its shape', 'Relaxed cut, true to size', 'Pre-shrunk, so it fits the same in a year', 'Soft enough for the flight home'],
   // Sun first, not cold. In Miami this is a sideline garment: the reason to
   // reach for long sleeves here is four hours under the sun, not the weather.
@@ -208,6 +212,7 @@ const WEAR: Record<Kind, string[]> = {
 
 /** Card 3: the specs, tailored per garment. */
 const SPECS: Record<Kind, [string, string][]> = {
+  socks: [['Logo', 'Orange island logo'], ['Colors', 'Black / White'], ['Size', 'One size'], ['Price', '$10 per pair · Any 3 pairs for $25']],
   tee: [['Fabric', '100% ring-spun cotton'], ['Weight', 'Heavyweight'], ['Fit', 'Relaxed, pre-shrunk'], ['Collar', 'Double-needle'], ['Neck', 'Twill-taped'], ['Sizes', 'S to 2XL']],
   hoodedls: [['Fabric', '100% combed ring-spun cotton'], ['Weight', 'Lightweight, 3.8 oz'], ['Fit', 'Regular'], ['Hood', 'Unlined, no drawcord'], ['Construction', 'Side-seamed'], ['Sizes', 'S to 2XL']],
   longsleeve: [['Fabric', 'Combed ring-spun cotton'], ['Weight', 'Lightweight'], ['Fit', 'Regular'], ['Sleeves', 'Long, set-in'], ['Construction', 'Side-seamed'], ['Sizes', 'S to 2XL']],
@@ -384,12 +389,16 @@ export function ProductPage({
   const kind = kindOf(product.title);
   const {lead, rest} = splitDescription(product.descriptionHtml ?? '');
 
+  const isSocks = product.handle === PED_SOCKS_HANDLE;
+  const sockQuote = isSocks && selectedVariant
+    ? socksQuote([{color: selectedColor ?? '', quantity: qty}], [selectedVariant])
+    : null;
   const available = Boolean(selectedVariant?.availableForSale);
   const unitAmount = Number(selectedVariant?.price?.amount ?? 0);
   const currencyCode = selectedVariant?.price?.currencyCode ?? 'USD';
   // Real total: keep cents and honor the variant's currency (was `$${…toFixed(0)}`
   // which rounded $29.99 → "$30" and hardcoded the dollar sign).
-  const totalMoney = {amount: (unitAmount * qty).toFixed(2), currencyCode};
+  const totalMoney = sockQuote?.total ?? {amount: (unitAmount * qty).toFixed(2), currencyCode};
 
   return (
     <div className="pel-pdp">
@@ -462,7 +471,7 @@ export function ProductPage({
           </div>
 
           {productOptions.map((option) => {
-            if (option.optionValues.length === 1) return null;
+            if (option.optionValues.length === 1 || (isSocks && option.name === 'Pack')) return null;
             const isColor = option.name.toLowerCase().includes('color');
             return (
               <div key={option.name} className="pel-pdp__opt">
@@ -535,7 +544,14 @@ export function ProductPage({
           {/* Swapped with the fabric strip, which now sits below the button. The
               line about funding the club belongs next to the decision; the
               material claims read as a footnote, not a banner over the CTA. */}
-          <p className="pel-pdp__note">Every order helps pay for the next match.</p>
+          <p className="pel-pdp__note">
+            {isSocks
+              ? 'One size. $10 per pair, or any 3 pairs for $25. Mix black and white; savings apply automatically in your cart.'
+              : 'Every order helps pay for the next match.'}
+          </p>
+          {sockQuote?.savings && (
+            <p className="pel-pdp__note">You save <Money data={sockQuote.savings} as="span" /> on these pairs.</p>
+          )}
 
           <div className="pel-pdp__cart">
             <div className="pel-pdp__qty">
@@ -557,6 +573,7 @@ export function ProductPage({
                       {
                         merchandiseId: selectedVariant.id,
                         quantity: qty,
+                        ...(isSocks ? {attributes: [{key: 'Order type', value: 'Preorder'}]} : {}),
                         // Without selectedVariant, useOptimisticCart has no product
                         // data to build a pending line from, so the drawer opened
                         // on "Your cart is empty" for ~900ms after every add.

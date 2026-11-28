@@ -2,9 +2,11 @@ import type {CurrencyCode} from '@shopify/hydrogen/storefront-api-types';
 
 export const JERSEY_HANDLE = 'club-jersey';
 export const JERSEY_TITLE = 'The Club Jersey';
+export const JERSEY_CLOSED_MESSAGE =
+  'This run is now in production, and we’re no longer taking orders. Thank you to everyone who ordered a kit.';
 export const JERSEY_STORY = [
   'The games brought us together. The people made it a club. Since 2014, Por El Deporte has grown around a shared love of playing. This is our official jersey, made with love for that community in Key Biscayne and beyond.',
-  'We release a new design every two years: home in orange, away in black. For the first seven days of this preorder, you can put your own name and number on the back. It’s the only chance to personalize this release. Step onto the field in yours.',
+  'Every two years, we make a new jersey for the club. This is the latest: home in orange, away in black, in short and long sleeves. Designed by Sergio Gomez and made for everyone who makes this club.',
 ] as const;
 export const JERSEY_SIZES = ['M', 'L', 'XL', 'XXL'] as const;
 export const JERSEY_COLORS = ['Home (Orange)', 'Away (Black)'] as const;
