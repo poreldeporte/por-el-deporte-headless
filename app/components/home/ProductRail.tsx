@@ -170,8 +170,7 @@ function RailCard({product}: {product: HomeRailProductFragment}) {
         <h3 className="pel-card__title">{product.title}</h3>
         {price ? (
           <div className="pel-card__price">
-            {isJersey ? 'From ' : null}
-            <Money data={price} />
+            {isJersey ? 'Coming soon' : <Money data={price} />}
           </div>
         ) : null}
       </Link>
@@ -180,13 +179,13 @@ function RailCard({product}: {product: HomeRailProductFragment}) {
             Quick Add. It used to, and it silently added whichever variant the API
             happened to return first — you asked for a tee and got a Small. Those
             send you to the page to choose instead. */}
-        {needsChoice ? (
+        {isJersey ? (
           <Link className="pel-btn-outline" to={to}>
-            {available
-              ? isJersey
-                ? 'Build your kit'
-                : 'Choose Options'
-              : 'Sold Out'}
+            See the jerseys
+          </Link>
+        ) : needsChoice ? (
+          <Link className="pel-btn-outline" to={to}>
+            {available ? 'Choose Options' : 'Sold Out'}
           </Link>
         ) : (
           <AddToCartButton

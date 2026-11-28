@@ -32,8 +32,8 @@ export function PelMarquee({
 export const MARQUEE_ITEMS = [
   {id: 'ship', text: 'Free Shipping on U.S. Orders'},
   {id: 'btg', text: 'Beyond the Game'},
-  {id: 'jersey', text: 'The Club Jersey · Preorder'},
+  {id: 'jersey', text: 'The Club Jersey · Coming Soon'},
   {id: 'ship2', text: 'Free Shipping on U.S. Orders'},
   {id: 'btg2', text: 'Beyond the Game'},
-  {id: 'jersey2', text: 'The Club Jersey · Preorder'},
+  {id: 'jersey2', text: 'The Club Jersey · Coming Soon'},
 ];

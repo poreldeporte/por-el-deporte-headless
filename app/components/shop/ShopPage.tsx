@@ -21,6 +21,7 @@ function categoryOf(p: ShopProductFragment): string {
   if (t.includes('tote')) return 'Totes';
   if (t.includes('cap') || t.includes('bucket') || t.includes('hat')) return 'Hats';
   if (t.includes('short')) return 'Shorts';
+  if (t.includes('sock')) return 'Socks';
   if (t.includes('tee') || t.includes('shirt')) return 'Tees';
   return 'Gear';
 }
@@ -195,7 +196,7 @@ function ShopCard({product}: {product: ShopProductFragment}) {
         <div className="pel-shopcard__well">
           {isJersey ? (
             <>
-              <span className="pel-shopcard__badge">Preorder</span>
+              <span className="pel-shopcard__badge">Coming soon</span>
               <JerseyPhotos
                 styles={[JERSEY_STYLES[0]]}
                 view="front"
@@ -215,20 +216,22 @@ function ShopCard({product}: {product: ShopProductFragment}) {
           <div className="pel-shopcard__cat">{categoryOf(product)}</div>
           <h3 className="pel-shopcard__name">{product.title}</h3>
           <div className="pel-shopcard__price">
-            {varies ? <span>From&nbsp;</span> : null}
-            <Money data={min} />
+            {isJersey ? (
+              'Preorders closed'
+            ) : (
+              <>
+                {varies ? <span>From&nbsp;</span> : null}
+                <Money data={min} />
+              </>
+            )}
           </div>
         </div>
       </Link>
-      {needsChoice ? (
+      {isJersey ? null : needsChoice ? (
         <Link
           className="pel-shopcard__add"
           to={to}
-          aria-label={
-            isJersey
-              ? 'Build your jersey kit'
-              : `Choose options for ${product.title}`
-          }
+          aria-label={`Choose options for ${product.title}`}
         >
           {plusIcon}
         </Link>

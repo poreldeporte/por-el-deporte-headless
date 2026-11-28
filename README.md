@@ -20,8 +20,8 @@ Hydrogen stack: React Router, strict TypeScript, Tailwind, and Oxygen.
   the collection (PLP), product (PDP), and cart pages styled to the design system.
 - **Live on Oxygen** at https://poreldeporte.com. CI checks pull requests;
   passing `main` builds deploy through the existing Oxygen connection.
-- **Club Jersey preorder**: Home/Away, short/long sleeves, optional matching
-  shorts, one-size sock packs and launch-week personalization. See
+- **Club Jersey release**: Preorders closed November 28, 2026. The public page
+  shows the jerseys and production update; new kit orders are disabled. See
   [the launch guide](docs/JERSEY_LAUNCH.md) for catalog and checkout contracts.
 
 See [docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md) for the architecture + a

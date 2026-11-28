@@ -15,11 +15,11 @@ const navClass = ({isActive}: {isActive: boolean}) =>
 const JERSEY_MARQUEE_ITEMS = [
   {id: 'kit', text: 'The New Club Jersey'},
   {id: 'btg', text: 'Beyond the Game'},
-  {id: 'preorder', text: 'Preorder · Shipping Date to Be Confirmed'},
+  {id: 'preorder', text: 'Jerseys in Production · Preorders Closed'},
 ];
 
 export function PelHeader({floating = false}: {floating?: boolean} = {}) {
-  const isJerseyPreorder = useLocation().pathname.replace(/\/$/, '') === '/products/club-jersey';
+  const isJerseyPage = useLocation().pathname.replace(/\/$/, '') === '/products/club-jersey';
   // The homepage has no header of its own — its nav is absolutely positioned
   // over the hero and scrolls away, leaving nothing to navigate or reach the
   // cart with. In `floating` mode the same header is fixed off-screen and slides
@@ -48,8 +48,8 @@ export function PelHeader({floating = false}: {floating?: boolean} = {}) {
 
   return (
     <header className={className}>
-      {/* Keep the unconfirmed shipping date explicit on the preorder page. */}
-      <PelMarquee items={isJerseyPreorder ? JERSEY_MARQUEE_ITEMS : MARQUEE_ITEMS} />
+      {/* Make the closed preorder status clear on the jersey page. */}
+      <PelMarquee items={isJerseyPage ? JERSEY_MARQUEE_ITEMS : MARQUEE_ITEMS} />
       <div className="pel-siteheader__inner">
         <nav className="pel-siteheader__links" aria-label="Primary">
           <NavLink to="/" end className={navClass}>

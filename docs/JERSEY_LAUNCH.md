@@ -1,5 +1,28 @@
 # Club jersey preorder
 
+## Current status · November 28, 2026
+
+Preorders are closed. `/products/club-jersey` is a public “Coming soon” gallery
+and production update, with no buying controls or prices. It does not depend
+on the product being published in Shopify. Submissions from an already-open
+builder return HTTP 409 without creating or changing a cart.
+
+The Club Jersey (`8544669630511`) and Club Shorts (`8544853360687`) must remain
+**Draft** in Shopify until ordering is explicitly reopened. This is the purchase
+cutoff for all sales channels, including existing carts and checkout links.
+Existing orders and production records remain in Shopify. PED Socks remain
+available as a standalone product in All Products, with black and white
+single-pair variants and the existing automatic any-three-for-$25
+discount. The rest of the shop is unchanged.
+
+Homepage announcements and product links describe the release as coming soon;
+preorder pricing, personalization offers and “Build your kit” links are removed.
+The production estimate says kits are expected to reach the club at the end of
+December, followed by shipping to customers; it is not a promised delivery date.
+
+The launch instructions below document the previous preorder and should not be
+used to reactivate products without a new release decision.
+
 Product route: `/products/club-jersey`. Publication was approved on November 11,
 2026. The existing brand and buying layout are preserved. The release uses
 Shopify Oxygen storefront `1000157315` at `https://poreldeporte.com`.
