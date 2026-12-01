@@ -13,7 +13,6 @@ import {AsSeenOn} from '~/components/home/AsSeenOn';
 import {PelPartnerLogo} from '~/components/PelPartnerLogo';
 import {seoMeta, siteOrigin} from '~/lib/seo';
 import {HERO_SRC, HERO_SRCSET} from '~/lib/hero';
-import {JERSEY_HANDLE} from '~/lib/jersey';
 
 export const links: Route.LinksFunction = () => [
   // Moved here from root.tsx, where it preloaded this image at high priority on
@@ -306,13 +305,13 @@ function Hero() {
             sleeve. Made for everyone who makes this club.
           </p>
           <div className="pel-cta-row">
-            <Link to={`/products/${JERSEY_HANDLE}`} className="pel-btn">
-              See the jerseys
+            <Link to="/collections/all-products" className="pel-btn">
+              Shop the merch
             </Link>
             <Link
-              to={`/products/${JERSEY_HANDLE}`}
+              to="/collections/all-products"
               className="pel-btn pel-btn--icon"
-              aria-label="See the new club jerseys"
+              aria-label="Shop the merch"
             >
               <svg
                 width="22"
