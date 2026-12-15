@@ -67,8 +67,14 @@ function CartButtonView({
   }
 
   return (
-    <button type="button" className="pel-pill" onClick={() => open('cart')}>
-      Cart
+    <button
+      type="button"
+      className="pel-pill"
+      aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}
+      aria-haspopup="dialog"
+      onClick={() => open('cart')}
+    >
+      <span className="pel-cart-label">Cart</span>
       <span className="pel-cart">
         {cartIcon}
         {count > 0 ? <span className="pel-cart-badge">{count}</span> : null}

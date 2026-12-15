@@ -1,0 +1,237 @@
+/* Mobile navigation drawer */
+html:has(.pel-menu[open]) {
+  overflow: hidden;
+}
+.pel-menu-trigger svg,
+.pel-menu svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pel-menu {
+  --menu-gutter: clamp(20px, 6vw, 30px);
+  position: fixed;
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(90vw, 416px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: var(--pel-cream);
+  color: var(--pel-ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.pel-menu::backdrop {
+  background: var(--scrim);
+}
+/* Touch puts focus on the panel. Each interactive control has its own ring. */
+.pel-menu:focus {
+  outline: none;
+}
+.pel-menu__panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: env(safe-area-inset-top) var(--menu-gutter) 0;
+}
+.pel-menu a,
+.pel-menu button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.pel-menu button {
+  justify-content: center;
+  width: 44px;
+  flex: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.pel-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(10px, 2.6svh, 24px);
+}
+.pel-menu__top a {
+  order: -1;
+  gap: 12px;
+  font: 650 clamp(17px, 5vw, 22px)/1 var(--font-display);
+  text-transform: uppercase;
+}
+.pel-menu__top button {
+  margin-right: -10px;
+}
+.pel-menu__search {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 1px 3px 1px 18px;
+  border: 1.5px solid var(--pel-ink);
+  border-radius: var(--radius-pill);
+}
+.pel-menu__search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 16px/1.25 var(--font-body);
+  -webkit-appearance: none;
+}
+.pel-menu__search input::placeholder {
+  color: var(--text-muted);
+}
+.pel-menu__search:has(input:focus) {
+  outline: 2px solid var(--pel-blue);
+  outline-offset: 2px;
+}
+.pel-menu__search input:focus {
+  outline: none;
+}
+.pel-menu__group {
+  margin-top: clamp(24px, 4.8svh, 46px);
+}
+.pel-menu__group h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font: 750 12px/1.25 var(--font-body);
+  color: var(--pel-orange-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.pel-menu__group h2 svg {
+  stroke: none;
+  fill: var(--pel-orange);
+}
+.pel-menu__group a {
+  justify-content: space-between;
+  min-height: clamp(46px, 6.9svh, 62px);
+  font: 650 clamp(25px, 7.8vw, 34px)/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+.pel-menu__group a:is([aria-current], :active, :focus-visible) {
+  color: var(--pel-orange-ink);
+}
+.pel-menu__group:last-of-type {
+  padding-bottom: 42px;
+}
+/* Repeat the green scallop from the storefront footer. */
+.pel-menu__foot {
+  position: relative;
+  margin: auto calc(-1 * var(--menu-gutter)) 0;
+  padding: 10px var(--menu-gutter) calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--pel-green);
+  color: var(--pel-cream);
+  font: 700 11px/1 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.pel-menu__foot::before {
+  content: '';
+  position: absolute;
+  inset: -10px 0 auto;
+  height: 11px;
+  background: radial-gradient(
+      ellipse 55% 100% at 50% 100%,
+      var(--pel-green) 97%,
+      transparent
+    )
+    0 0 / 12.5% 100%;
+}
+.pel-menu__foot a {
+  gap: 7px;
+}
+.pel-menu__foot a:focus-visible {
+  outline-color: var(--pel-cream);
+}
+
+@media (max-height: 39em) {
+  .pel-menu__top {
+    padding-block: 10px;
+  }
+  .pel-menu__group {
+    margin-top: 18px;
+  }
+  .pel-menu__group a {
+    min-height: 44px;
+  }
+  .pel-menu__group:last-of-type {
+    padding-bottom: 26px;
+  }
+  .pel-menu__foot {
+    padding-block: 5px calc(5px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Both groups and the search field fit without scrolling in phone landscape. */
+@media (min-width: 35em) and (max-height: 33em) {
+  .pel-menu {
+    --menu-gutter: 20px;
+    width: min(94vw, 680px);
+  }
+  .pel-menu__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 24px;
+  }
+  .pel-menu__top,
+  .pel-menu__foot {
+    grid-column: 1 / -1;
+  }
+  .pel-menu__top,
+  .pel-menu__search {
+    grid-row: 1;
+  }
+  .pel-menu__search {
+    grid-column: 2;
+    margin-right: 44px;
+    align-self: center;
+    padding-left: 12px;
+  }
+  .pel-menu__group {
+    margin-top: 12px;
+  }
+  .pel-menu__group a {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pel-menu[open] {
+    animation: pel-menu-enter 230ms var(--ease-out);
+  }
+  .pel-menu[open]::backdrop {
+    animation: pel-menu-dim 180ms ease-out;
+  }
+}
+@keyframes pel-menu-enter {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes pel-menu-dim {
+  from {
+    opacity: 0;
+  }
+}

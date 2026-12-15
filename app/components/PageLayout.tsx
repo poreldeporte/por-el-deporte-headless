@@ -44,12 +44,6 @@ export function PageLayout({cart, children = null}: PageLayoutProps) {
 
   return (
     <Aside.Provider>
-      {/* The cart drawer is the only aside the branded chrome can open. The
-          skeleton's search and mobile-menu asides were never wired to a trigger
-          — PelHeader shows all three nav links inline, even at 360px — so they
-          only ever rendered off-screen. Dropping them also removes the stock
-          menu's links from every page's HTML; they pointed at empty Shopify
-          pages, which was the site's only crawl path to them. */}
       <CartAside cart={cart} />
       <PelHeader />
       <main>{children}</main>

@@ -1,5 +1,6 @@
 import {Link, NavLink, useLocation} from 'react-router';
 import {CartButton} from '~/components/home/CartButton';
+import {MobileMenu} from '~/components/MobileMenu';
 import {PelPartnerLogo} from '~/components/PelPartnerLogo';
 import {PelMarquee, MARQUEE_ITEMS} from '~/components/PelMarquee';
 
@@ -29,6 +30,7 @@ export function PelHeader() {
     <header className="pel-siteheader">
       <PelMarquee items={items} />
       <div className="pel-siteheader__inner">
+        <MobileMenu />
         <nav className="pel-siteheader__links" aria-label="Primary">
           <NavLink to="/" end className={navClass}>
             Home

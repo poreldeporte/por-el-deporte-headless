@@ -48,6 +48,21 @@ const checkControls = () => {
   const issues = [];
   const rod = rect('.pel-rack__rod');
   const header = rect('.pel-siteheader');
+  if (matchMedia('(max-width: 48em), (max-width: 64em) and (max-height: 33em)').matches) {
+    const menu = rect('.pel-menu-trigger');
+    const brand = rect('.pel-siteheader__logo');
+    const cart = rect('.pel-siteheader__actions button');
+    if (!menu || !brand || !cart || !header || header.height > 90) {
+      issues.push('Compact navigation is missing or too tall');
+    } else {
+      if (Math.min(menu.width, menu.height, cart.width, cart.height) < 44) {
+        issues.push('Menu or cart tap area below 44px');
+      }
+      if (menu.right > brand.left || brand.right > cart.left || cart.right > innerWidth) {
+        issues.push('Header controls overlap or run off screen');
+      }
+    }
+  }
   if (rod && header && window.innerHeight > window.innerWidth) {
     const gap = Math.round(rod.top - header.bottom);
     if (gap < 0 || gap > 48) issues.push(`Rack gap is ${gap}px`);
@@ -196,6 +211,24 @@ for (const [vname, w, h] of VIEWPORTS) {
     if (r.small.length) console.log(`  · ${r.small.length} text <12px: ` + r.small.slice(0, 3).map((t) => `${t.el}@${t.px}px`).join(', '));
 
     await page.screenshot({path: `${OUT}/${name}-${vname}.png`, fullPage: false});
+    const menuButton = page.getByRole('button', {name: 'Open menu'});
+    if (name === 'home' && await menuButton.isVisible()) {
+      await menuButton.tap();
+      const menu = page.getByRole('dialog', {name: 'Main menu'});
+      await menu.waitFor({state: 'visible'});
+      const clipped = await menu.evaluate((el) => {
+        const logo = el.querySelector('.pel-menu__top a').getBoundingClientRect();
+        const search = el.querySelector('form').getBoundingClientRect();
+        return el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight ||
+          (logo.bottom > search.top && logo.right > search.left);
+      });
+      if (clipped) {
+        problems++;
+        console.warn('  ⚠ Mobile menu is clipped or overlaps the search field');
+      }
+      await menu.getByRole('button', {name: 'Close menu'}).tap();
+      await menu.waitFor({state: 'hidden'});
+    }
     await page.close();
   }
   await ctx.close();
