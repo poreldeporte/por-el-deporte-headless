@@ -28,6 +28,22 @@ body:has(.pel-home) {
   color: #fff;
 }
 
+/* The outer section owns the space. Let each inner grid or scroller fill it. */
+.pel-about,
+.pel-rail,
+.pel-press,
+.pel-ig,
+.pel-footer__body {
+  padding: var(--section-y) var(--page-inset);
+}
+.pel-about__grid,
+.pel-press__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 80px);
+  align-items: center;
+}
+
 /* ===== Marquee (shared) ===== */
 .pel-marquee {
   overflow: hidden;
@@ -297,16 +313,12 @@ body:has(.pel-home) {
   position: relative;
   background: var(--pel-cream);
 }
-.pel-rail__inner {
-  padding: clamp(48px, 5vw, 82px) 0;
-}
 .pel-rail__head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin: 0 0 34px;
-  padding: 0 48px;
+  margin-bottom: var(--section-gap);
 }
 .pel-rail__title {
   margin: 0;
@@ -323,7 +335,6 @@ body:has(.pel-home) {
   align-items: center;
   gap: 22px;
   flex: none;
-  padding-bottom: 8px;
 }
 .pel-rail__count {
   font: 700 13px/1 var(--font-body);
@@ -372,24 +383,36 @@ body:has(.pel-home) {
   cursor: default;
 }
 .pel-rail__track {
+  --columns: 4;
+  --card-gap: clamp(20px, 2.4vw, 34px);
   display: flex;
-  gap: 34px;
+  gap: var(--card-gap);
   overflow-x: auto;
-  padding: 4px 48px;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  /* The arrows land on exact card boundaries; this makes a flick or a trackpad
-     swipe do the same. `proximity` rather than `mandatory` on purpose — the last
-     position is flush with the right edge, which is not a card boundary, and
-     mandatory snapping would drag it back off the end. scroll-padding matches
-     the track's own left padding so a snapped card sits where card one sits at
-     rest, not jammed against the edge. */
-  scroll-snap-type: x proximity;
-  scroll-padding-left: 48px;
+  scroll-snap-type: x mandatory;
 }
 .pel-rail__track > * {
+  /* Fit whole cards between the same edges as the heading and arrows. */
+  flex: 0 0 calc((100% + var(--card-gap)) / var(--columns) - var(--card-gap));
+  min-width: 0;
   scroll-snap-align: start;
+}
+@media (max-width: 74em) {
+  .pel-rail__track {
+    --columns: 3;
+  }
+}
+@media (max-width: 55em) {
+  .pel-rail__track {
+    --columns: 2;
+  }
+}
+@media (max-width: 36em) {
+  .pel-rail__track {
+    --columns: 1;
+  }
 }
 .pel-rail__track::-webkit-scrollbar {
   height: 0;
@@ -401,8 +424,6 @@ body:has(.pel-home) {
 
 /* Card */
 .pel-card {
-  flex: none;
-  width: 300px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -424,7 +445,7 @@ body:has(.pel-home) {
   color: inherit;
 }
 .pel-card__imgwell {
-  width: 260px;
+  width: min(260px, 100%);
   height: 300px;
   display: flex;
   align-items: center;
@@ -512,8 +533,6 @@ body:has(.pel-home) {
 
 /* Streamed-in skeleton */
 .pel-rail__ph {
-  flex: none;
-  width: 300px;
   height: 360px;
   border-radius: var(--radius-lg);
   background: var(--pel-sand);
@@ -533,12 +552,10 @@ body:has(.pel-home) {
 /* ===== About (collage + statement) ===== */
 .pel-about {
   background: var(--pel-cream);
-  padding: clamp(52px, 5vw, 84px) 48px clamp(76px, 7vw, 110px);
-  border-bottom: var(--border-width) solid var(--pel-ink);
-  scroll-margin-top: 110px;
+  scroll-margin-top: 108px;
 }
 .pel-about__title {
-  margin: 0 auto clamp(36px, 3.2vw, 54px);
+  margin: 0 auto var(--section-gap);
   text-wrap: balance;
   font-family: var(--font-display);
   font-weight: 650;
@@ -548,14 +565,6 @@ body:has(.pel-home) {
   letter-spacing: -0.01em;
   text-align: center;
   text-transform: uppercase;
-}
-.pel-about__grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: clamp(40px, 5.4vw, 88px);
-  align-items: center;
-  max-width: 1150px;
-  margin: 0 auto;
 }
 .pel-collage {
   position: relative;
@@ -601,9 +610,7 @@ body:has(.pel-home) {
   display: flex;
   align-items: center;
   gap: 16px;
-  border-top: 1px solid var(--border-soft);
-  margin-top: clamp(28px, 3vw, 46px);
-  padding: 22px 4px 4px 0;
+  margin-top: var(--section-gap);
   font: 500 14px/1.45 var(--font-body);
   color: var(--pel-ink);
 }
@@ -940,7 +947,10 @@ body:has(.pel-home) {
 }
 .pel-footer__body {
   background: var(--pel-green);
-  padding: 36px 48px 54px;
+}
+/* The scallop starts after the Instagram follow button's bottom padding. */
+main:has(.pel-ig) + .pel-footer .pel-footer__scallop {
+  margin-top: 0;
 }
 .pel-footer__lead {
   text-align: center;
@@ -960,15 +970,13 @@ a.pel-footer__logo {
 }
 .pel-footer__hero {
   position: relative;
-  max-width: 1760px;
-  margin: 0 auto;
 }
 .pel-footer__big {
   margin: 10px 0 0;
   font-family: var(--font-display);
   font-weight: 650;
   color: var(--pel-cream);
-  font-size: clamp(70px, 12.5vw, 210px);
+  font-size: clamp(70px, 11vw, 152px);
   line-height: 0.85;
   letter-spacing: -0.02em;
   text-transform: uppercase;
@@ -1050,11 +1058,11 @@ a.pel-footer__logo {
   z-index: 2;
 }
 .pel-footer__cloud--l {
-  left: 0.5%;
+  left: 0;
   top: 28%;
 }
 .pel-footer__cloud--r {
-  right: -2%;
+  right: 0;
   top: -14%;
 }
 .pel-footer__cloud-shadow {
@@ -1080,7 +1088,6 @@ a.pel-footer__logo {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 24px;
-  max-width: var(--container-narrow);
   margin: 60px auto 0;
   position: relative;
   z-index: 1;
@@ -1152,14 +1159,8 @@ a.pel-footer__link:hover {
   position: relative;
   z-index: 1;
 }
-.pel-footer__rule {
-  border-top: 1px solid var(--pel-cream);
-  opacity: 0.3;
-  margin: 44px 0 30px;
-}
 .pel-footer__legal {
-  max-width: 1480px;
-  margin: 0 auto;
+  margin: 18px auto 0;
   text-align: center;
   font: 600 11px/1.7 var(--font-body);
   letter-spacing: 0.06em;
@@ -1271,15 +1272,13 @@ body:has(.overlay.expanded) .pel-fab {
 .pel-ig {
   position: relative;
   background: var(--pel-cream);
-  padding: 120px 0;
 }
 .pel-ig__head {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 24px;
-  padding: 0 48px;
-  margin-bottom: 60px;
+  margin-bottom: var(--section-gap);
   text-align: center;
 }
 .pel-ig__badge {
@@ -1319,9 +1318,6 @@ body:has(.overlay.expanded) .pel-fab {
   opacity: 1;
 }
 .pel-ig__grid {
-  max-width: 1560px;
-  margin: 0 auto;
-  padding: 0 48px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 24px;
@@ -1352,8 +1348,7 @@ body:has(.overlay.expanded) .pel-fab {
 .pel-ig__foot {
   display: flex;
   justify-content: center;
-  margin-top: 60px;
-  padding: 0 48px;
+  margin-top: var(--section-gap);
 }
 .pel-home a.pel-ig__follow {
   padding: 18px 34px;
@@ -1362,17 +1357,9 @@ body:has(.overlay.expanded) .pel-fab {
 
 /* Mobile */
 @media (max-width: 48em) {
-  .pel-ig {
-    padding: 64px 0;
-  }
-  .pel-ig__head {
-    padding: 0 20px;
-    margin-bottom: 40px;
-  }
   .pel-ig__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
-    padding: 0 20px;
   }
   /* 15 cards over 2 columns leaves one on its own. Centre it at column width so
      it reads as the end of the feed rather than a missing tile. */
@@ -1381,43 +1368,26 @@ body:has(.overlay.expanded) .pel-fab {
     justify-self: center;
     width: calc(50% - 7px);
   }
-  .pel-ig__foot {
-    margin-top: 40px;
-  }
-  .pel-rail__inner {
-    padding: 60px 0 64px;
-  }
   .pel-rail__head {
-    padding: 0 20px;
-    align-items: center;
     gap: 10px;
   }
   .pel-rail__title {
     font-size: clamp(24px, 7.1vw, 32px);
   }
-  .pel-rail__nav {
-    padding: 0;
-  }
   .pel-rail__arrow {
     width: 46px;
     height: 46px;
-  }
-  .pel-rail__track {
-    padding: 4px 20px;
-    gap: 20px;
-    /* Must track the padding above, or a snapped card sits 28px off. */
-    scroll-padding-left: 20px;
   }
   .pel-rail__ph {
     animation: none;
   }
   .pel-about {
-    padding: 48px 20px 60px;
-    scroll-margin-top: 154px;
+    scroll-margin-top: 152px;
   }
-  .pel-about__grid {
+  .pel-about__grid,
+  .pel-press__inner {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: var(--section-gap);
   }
   .pel-moods__grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1465,9 +1435,6 @@ body:has(.overlay.expanded) .pel-fab {
   }
   .pel-footer__big {
     font-size: clamp(34px, 12vw, 58px);
-  }
-  .pel-footer__body {
-    padding: 28px 20px 40px;
   }
   .pel-footer__nav {
     grid-template-columns: repeat(2, 1fr);
@@ -1520,9 +1487,6 @@ body:has(.overlay.expanded) .pel-fab {
   .pel-rail__count {
     display: none;
   }
-  .pel-rail .pel-card {
-    width: min(300px, calc(100vw - 40px));
-  }
   .pel-moods__grid {
     grid-template-columns: 1fr;
   }
@@ -1544,15 +1508,6 @@ body:has(.overlay.expanded) .pel-fab {
 .pel-press {
   background: var(--pel-ink);
   color: var(--pel-cream);
-  padding: 90px 48px;
-}
-.pel-press__inner {
-  max-width: var(--container);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 56px;
-  align-items: center;
 }
 .pel-press__eyebrow {
   font: 700 12px/1.5 var(--font-body);
@@ -1645,13 +1600,6 @@ body:has(.overlay.expanded) .pel-fab {
 }
 
 @media (max-width: 60em) {
-  .pel-press {
-    padding: 56px 20px;
-  }
-  .pel-press__inner {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
   .pel-press__sub {
     font-size: 14px;
   }
