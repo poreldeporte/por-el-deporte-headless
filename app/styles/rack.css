@@ -1,7 +1,8 @@
 /* The garment width sets the scale of the wood, hardware and clothing. */
 .pel-rack {
   --piece: min(33vw, clamp(265px, 74svh - 214px, 570px));
-  --rail: min(78vw, 88vw - 120px, 2.8 * var(--piece));
+  /* Keep space for both arrows inside the same width as the store sections. */
+  --rail: min(78vw, 88vw - 120px, 2.8 * var(--piece), var(--container) - 200px);
   --ease: cubic-bezier(0.22, 0.7, 0.22, 1);
   --slide: 410ms var(--ease);
   --unfold: 440ms var(--ease);
@@ -12,7 +13,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: calc(100svh - 109px);
+  min-height: calc(100svh - 108px);
   padding: 34px 0 40px;
   background: radial-gradient(
     ellipse at 50% 42%,
@@ -485,13 +486,13 @@
 }
 
 .pel-rack__prev {
-  left: 3.5vw;
+  left: var(--page-inset);
 }
 .pel-rack__prev svg {
   transform: rotate(180deg);
 }
 .pel-rack__next {
-  right: 3.5vw;
+  right: var(--page-inset);
 }
 .pel-rack .pel-rack__close {
   top: 0;
@@ -539,7 +540,7 @@
 
   .pel-rack__caption {
     position: relative;
-    width: min(100%, 540px);
+    width: 100%;
     margin-top: 36px;
   }
 
@@ -548,7 +549,9 @@
     flex-direction: column;
     justify-content: center;
     min-height: 84px;
-    padding-inline: 68px;
+    max-width: 540px;
+    margin-inline: auto;
+    padding-inline: calc(var(--page-gutter) + 52px);
   }
 
   .pel-rack__details h2 {
@@ -559,12 +562,6 @@
   }
   .pel-rack .pel-rack__circle {
     top: 19px;
-  }
-  .pel-rack__prev {
-    left: 14px;
-  }
-  .pel-rack__next {
-    right: 14px;
   }
   .pel-rack .pel-rack__close {
     top: -18px;
@@ -577,7 +574,7 @@
 
 @media (max-width: 48em) {
   .pel-rack {
-    min-height: calc(100svh - 153px);
+    min-height: calc(100svh - 152px);
   }
 }
 
@@ -643,7 +640,7 @@
 /* Close-up. The product and its paper tag share the same rail. */
 .pel-rack[data-inspect='true'] {
   --tag-width: clamp(340px, 31vw, 470px);
-  --edge: calc(3.5vw + 46px);
+  --edge: calc(max(var(--page-gutter), 50vw - var(--container) / 2) + 46px);
   --spread: min(
     365px,
     21.8vw,
@@ -654,7 +651,7 @@
   padding-bottom: 56px;
   /* On tall, narrow screens keep the tag short enough for the tee to
      match it without a sleeve reaching the arrow or covering the tag. */
-  --cord: clamp(34px, min(100svh - 810px, 24vw - 267px), 110px);
+  --cord: clamp(34px, min(100svh - 810px, 24vw - 267px), 60px);
   --tag-gap: clamp(17px, min(2.45svh, 4vw - 33px), 30px);
   --tag-pad: clamp(25px, 2.6vw, 42px);
 }
@@ -731,7 +728,6 @@
 
 .pel-rack__tag {
   --notch: 36px;
-  --rule: #30241533;
   --title: clamp(32px, 3.15vw, 51px);
   --summary: clamp(13px, 1vw, 15px);
   --copy-gap: 10px;
@@ -860,7 +856,6 @@
 }
 .pel-rack__colors {
   margin: var(--tag-gap) 0;
-  border-block: 1px solid var(--rule);
   min-height: clamp(53px, 7.3svh, 72px);
 }
 .pel-rack__label {
@@ -1061,7 +1056,11 @@
 
 @media (max-width: 59.99em) and (orientation: portrait), (max-width: 53em) {
   .pel-rack[data-inspect='true'] {
-    --piece: min(66vw, clamp(190px, 100svh - 575px, 330px));
+    --piece: min(
+      66vw,
+      clamp(190px, 100svh - 575px, 330px),
+      (100vw - 2 * var(--page-gutter) - 80px) / 1.04
+    );
     --spread: 0px;
     --shirt-offset: 0px;
     --rail: 100vw;
@@ -1087,7 +1086,7 @@
     width: 120%;
   }
   .pel-rack[data-inspect='true'] .pel-rack__close {
-    right: 15px;
+    right: var(--page-gutter);
     top: -10px;
     width: 37px;
     height: 37px;
@@ -1096,12 +1095,6 @@
     width: 38px;
     height: 38px;
     top: calc(0.57 * var(--piece) + 9px);
-  }
-  .pel-rack[data-inspect='true'] .pel-rack__next {
-    right: 10px;
-  }
-  .pel-rack[data-inspect='true'] .pel-rack__prev {
-    left: 10px;
   }
   .pel-rack .pel-rack__hint {
     top: calc(1.056 * var(--piece));
@@ -1114,7 +1107,7 @@
     height: 14px;
   }
   .pel-rack__tag {
-    width: min(440px, 100% - 32px);
+    width: min(440px, 100% - 2 * var(--page-gutter));
     margin-top: calc(1.056 * var(--piece) + 31px);
     --notch: 18px;
     --title: clamp(22px, 6.6vw, 34px);
@@ -1305,7 +1298,7 @@
     row-gap: 1px;
   }
   .pel-rack {
-    min-height: calc(100svh - 132px);
+    min-height: calc(100svh - 131px);
   }
   .pel-rack[data-inspect='true'] {
     padding-block: 16px;
@@ -1332,7 +1325,7 @@
     display: none;
   }
   .pel-rack {
-    min-height: calc(100svh - 100px);
+    min-height: calc(100svh - 99px);
   }
 }
 @media (max-width: 37.99em) and (max-height: 39em) {
@@ -1351,7 +1344,7 @@
     grid-template-areas: 'links brand actions';
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 8px;
-    padding: 4px 16px;
+    padding-block: 4px;
   }
   body:has(main > .pel-rack) .pel-siteheader__links {
     font-size: 11px;
@@ -1361,7 +1354,7 @@
     width: 128px;
   }
   .pel-rack {
-    min-height: calc(100svh - 53px);
+    min-height: calc(100svh - 52px);
   }
 }
 

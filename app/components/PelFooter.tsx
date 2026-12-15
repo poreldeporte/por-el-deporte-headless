@@ -200,7 +200,6 @@ export function PelFooter() {
         <div className="pel-footer__copy">
           ©2026 Por El Deporte. All Rights Reserved.
         </div>
-        <div className="pel-footer__rule" />
         <p className="pel-footer__legal">
           Founded in 2014 in Key Biscayne, FL. Free shipping on U.S. orders.
         </p>
