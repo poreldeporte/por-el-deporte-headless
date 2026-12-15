@@ -522,7 +522,7 @@
 
 @media (max-width: 48em),
   (max-width: 60em) and (orientation: portrait),
-  (max-height: 31em) {
+  (max-height: 33em) {
   .pel-rack {
     --piece: min(74vw, clamp(210px, 74svh - 255px, 550px));
     --rail: 100vw;
@@ -580,12 +580,18 @@
   }
 }
 
-@media (max-width: 48em) {
+@media (max-width: 48em), (max-width: 60em) and (orientation: portrait) {
   /* Let the tee set the height. Centering in the viewport adds blank
      space above the rail on tall phones, especially with Safari's bars hidden. */
   .pel-rack {
     min-height: 0;
     padding-block: clamp(18px, 3svh, 30px) var(--section-y);
+    scroll-margin-top: 108px;
+  }
+}
+
+@media (max-width: 48em), (max-height: 33em) {
+  .pel-rack {
     scroll-margin-top: 54px;
   }
 }
@@ -616,7 +622,7 @@
 }
 
 /* A phone turned sideways leaves room for the product controls beside the rail. */
-@media (min-width: 35em) and (max-height: 31em) {
+@media (min-width: 35em) and (max-height: 33em) {
   .pel-rack {
     --piece: min(35vw, clamp(160px, 100svh - 185px, 276px));
     --rail: 50vw;
@@ -1185,7 +1191,7 @@
 }
 
 /* Keep the controls beside the garment on short, landscape screens. */
-@media (min-width: 38em) and (max-height: 33em) {
+@media (min-width: 35em) and (max-height: 33em) {
   .pel-rack[data-inspect='true'] {
     --piece: min(33vw, max(185px, 79svh - 74px), 265px);
     --rail: min(84vw, 860px);
@@ -1299,16 +1305,31 @@
   }
 }
 
-@media (min-width: 38em) and (max-width: 41em) and (max-height: 33em) {
+@media (min-width: 35em) and (max-width: 41em) and (max-height: 33em) {
+  .pel-rack .pel-rack__actions button:first-child:not(.pel-rack__product) {
+    min-width: 96px;
+  }
+  .pel-rack .pel-rack__pill {
+    gap: 8px;
+    padding-inline: 10px;
+  }
   .pel-rack[data-inspect='true'] {
     --tag-pad: 12px;
     --tag-gap: 5px;
   }
   .pel-rack__tag {
     --copy-gap: 3px;
+    margin-top: 14px;
+  }
+  .pel-rack__paper {
+    padding-top: 10px;
+  }
+  .pel-rack__copy {
+    min-height: 0;
   }
   .pel-rack__colors {
-    margin-block: 4px;
+    margin-block: 2px;
+    min-height: 32px;
   }
   .pel-rack__more {
     margin-top: 5px;
@@ -1316,7 +1337,7 @@
 }
 
 /* Leave room for size selection on compact phones. */
-@media (max-width: 37.99em) and (max-height: 46em) {
+@media (max-width: 34.99em) and (max-height: 46em) {
   .pel-rack[data-inspect='true'] {
     padding-block: 16px;
     --tag-gap: 10px;
@@ -1336,7 +1357,7 @@
   }
 }
 
-@media (max-width: 37.99em) and (max-height: 43em) {
+@media (max-width: 34.99em) and (max-height: 43em) {
   body:has(main > .pel-rack) .pel-siteheader {
     --announcement-height: 0px;
   }
@@ -1344,7 +1365,7 @@
     display: none;
   }
 }
-@media (max-width: 37.99em) and (max-height: 39em) {
+@media (max-width: 34.99em) and (max-height: 39em) {
   .pel-rack[data-inspect='true'] {
     --piece: clamp(134px, 100svh - 435px, 181px);
     padding-block: 12px;
@@ -1362,7 +1383,7 @@
 }
 
 /* Keep the horizontal rail, logo and navigation visible in phone landscape. */
-@media (min-width: 38em) and (max-height: 33em) {
+@media (min-width: 35em) and (max-height: 33em) {
   .pel-rack {
     min-height: calc(100svh - 52px);
   }

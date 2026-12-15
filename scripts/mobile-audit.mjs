@@ -37,7 +37,9 @@ const VIEWPORTS = [
   ['360', 360, 800],
   ['390', 390, 844],
   ['440', 440, 956],
+  ['short-landscape', 568, 320],
   ['landscape', 844, 390],
+  ['tablet', 820, 1180],
 ];
 
 // Page width alone misses controls clipped by the storefront's overflow rules.

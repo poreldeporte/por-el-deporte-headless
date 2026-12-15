@@ -98,8 +98,10 @@ export function RackHero({pieces}: {pieces: RackPiece[]}) {
     // the return control on the rail clear of the sticky mobile navigation.
     const rail = stage.current;
     const rack = rail?.parentElement;
-    if (open && rack && window.matchMedia('(max-width: 48em)').matches) {
-      const header = document.querySelector('.pel-siteheader')?.getBoundingClientRect();
+    if (open && rack && window.matchMedia('(max-width: 60em)').matches) {
+      const header = document
+        .querySelector('.pel-siteheader')
+        ?.getBoundingClientRect();
       if (header && rack.getBoundingClientRect().top < header.bottom) {
         rack.scrollIntoView({block: 'start', behavior: 'instant'});
       }

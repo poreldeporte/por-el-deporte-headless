@@ -778,7 +778,7 @@ main h1 {
 }
 
 /* A single navigation row leaves room for content in phone landscape. */
-@media (min-width: 38em) and (max-height: 33em) {
+@media (min-width: 35em) and (max-height: 33em) {
   .pel-siteheader {
     top: 0;
   }
