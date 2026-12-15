@@ -2419,20 +2419,19 @@ a.pel-app-hero__aside:hover {
   /* The single rule that drops every light section from a 48px to a 20px side
      gutter. */
   .pel-app-sec {
-    padding: 76px 20px 84px;
+    padding: var(--section-y) var(--page-gutter);
   }
 
   /* Longhands, not a shorthand: .pel-week supplies padding-bottom and a
      shorthand here would reset it. S6 does not carry .pel-app-sec, so the
      20px gutter rule above does not apply to it. */
   .pel-app-tour {
-    padding-top: 78px;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-top: var(--section-y);
+    padding-inline: var(--page-gutter);
   }
 
   .pel-app-tour__head {
-    margin-bottom: 50px;
+    margin-bottom: var(--section-gap);
   }
 
   .pel-app-tour__stage {

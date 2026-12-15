@@ -94,9 +94,18 @@ export function RackHero({pieces}: {pieces: RackPiece[]}) {
   const flipLabel = `Flip ${product.name} to the ${back ? 'front' : 'back'}`;
 
   function showShop(open: boolean) {
+    // The shopper may have scrolled down to the Quick Shop button. Keep
+    // the return control on the rail clear of the sticky mobile navigation.
+    const rail = stage.current;
+    const rack = rail?.parentElement;
+    if (open && rack && window.matchMedia('(max-width: 48em)').matches) {
+      const header = document.querySelector('.pel-siteheader')?.getBoundingClientRect();
+      if (header && rack.getBoundingClientRect().top < header.bottom) {
+        rack.scrollIntoView({block: 'start', behavior: 'instant'});
+      }
+    }
     // Stacking the tag below the tee on phones shifts the rail vertically.
     // Ease from its old position without animating layout on every hover.
-    const rail = stage.current;
     const top = rail?.getBoundingClientRect().top;
     buttons.current[selected]?.focus({preventScroll: true});
     setSwapped(false);

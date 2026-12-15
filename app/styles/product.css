@@ -513,8 +513,31 @@
 /* ===== Mobile ===== */
 @media (max-width: 60em) {
   .pel-pdp__main {
-    grid-template-columns: 1fr;
-    padding: 20px 20px 0;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px var(--page-gutter) 0;
+    gap: 22px;
+  }
+  /* Put the price and variant choices immediately after the photos. */
+  .pel-pdp__main > .pel-pdp__stats {
+    order: 1;
+  }
+  .pel-pdp__main > .pel-pdp__gallery {
+    gap: 12px;
+  }
+  .pel-pdp__main > .pel-pdp__gallery .pel-pdp__thumbs {
+    grid-template-columns: repeat(4, minmax(0, 64px));
+    gap: 10px;
+  }
+  .pel-pdp__buy .pel-pdp__title {
+    font-size: clamp(34px, 9vw, 46px);
+    text-wrap: balance;
+  }
+  .pel-pdp__price {
+    margin-top: 12px;
+    font-size: 34px;
+  }
+  .pel-pdp__opt {
+    margin-top: 22px;
   }
   .pel-pdp__stats {
     flex-direction: row;
@@ -525,7 +548,7 @@
   }
   .pel-pdp__info {
     grid-template-columns: 1fr;
-    padding: 56px 20px;
+    padding: var(--section-y) var(--page-gutter);
   }
   /* no type under 12px on a phone */
   .pel-pdp__stat-label,
@@ -548,21 +571,47 @@
   .pel-pdp__swatch {
     width: auto;
     min-width: 0;
-    padding: 14px 8px 12px;
+    padding: 12px 6px;
+    gap: 6px;
+  }
+  .pel-pdp__swatch-dot {
+    width: 32px;
+    height: 32px;
   }
   .pel-pdp__swatch-name {
     overflow-wrap: anywhere;
   }
-  /* Sizes get the same treatment so a 2XL never wraps alone. */
+  /* Five sizes fit in a single row even on a 320px phone. */
   .pel-pdp__sizes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+    gap: 6px;
   }
   .pel-home .pel-pdp__size,
   .pel-pdp__size {
     min-width: 0;
-    padding: 14px 8px;
+    min-height: 44px;
+    padding: 14px 2px;
+  }
+  .pel-pdp__cart {
+    gap: 8px;
+  }
+  .pel-pdp__qty {
+    padding: 3px 0;
+    gap: 0;
+  }
+  .pel-pdp__qty span {
+    min-width: 24px;
+  }
+  .pel-pdp__cta {
+    padding: 10px 8px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .pel-pdp__cta span {
+    white-space: nowrap;
   }
 
   /* Stacked, because three claims cannot share 350px without becoming three

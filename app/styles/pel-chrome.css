@@ -714,13 +714,21 @@ main h1 {
   .pel-hide-mobile {
     display: none !important;
   }
+  /* The announcement, top inset and 44px brand row scroll away together.
+     Keep the navigation and cart within reach while browsing the catalog. */
+  .pel-siteheader {
+    top: calc(-50px - var(--announcement-height, 32px));
+  }
+  .pel-siteheader:has(.pel-siteheader__logo :focus-visible) {
+    top: 0;
+  }
   .pel-siteheader__inner {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       'brand brand'
       'links actions';
-    column-gap: 12px;
-    padding-block: 12px;
+    gap: 4px 12px;
+    padding-block: 6px;
   }
   .pel-community__title {
     font-size: 34px;
@@ -752,6 +760,12 @@ main h1 {
   .pel-fabs--redundant .pel-fab {
     display: none;
   }
+  .pel-fabs .pel-fab--community {
+    width: 46px;
+    height: 46px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
 
   /* Nav links were 40x11 hit areas. Give them a full-height target without
      moving anything: the row is already tall enough to absorb the padding. */
@@ -762,6 +776,36 @@ main h1 {
   }
 
 }
+
+/* A single navigation row leaves room for content in phone landscape. */
+@media (min-width: 38em) and (max-height: 33em) {
+  .pel-siteheader {
+    top: 0;
+  }
+  .pel-siteheader .pel-marquee {
+    display: none;
+  }
+  .pel-siteheader__inner {
+    grid-template-areas: 'links brand actions';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 4px;
+  }
+  .pel-siteheader__links {
+    font-size: 11px;
+    gap: 12px;
+  }
+  .pel-siteheader__links a,
+  .pel-siteheader button.pel-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .pel-siteheader .pel-partner-logo__sponsor {
+    width: 128px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pel-community,
   .pel-community__scrim {
@@ -1021,12 +1065,6 @@ summary:focus-visible,
   text-align: center;
 }
 
-@media (max-width: 640px) {
-  .pel-collections {
-    padding: 40px 20px 72px;
-  }
-}
-
 /* ── Search page ─────────────────────────────────────────────────────── */
 .pel-search {
   min-height: 60vh;
@@ -1050,6 +1088,7 @@ summary:focus-visible,
 }
 .pel-search__input {
   flex: 1;
+  min-width: 0;
   padding: 14px 18px;
   border: 2px solid var(--pel-ink);
   border-radius: 999px;
@@ -1437,9 +1476,34 @@ summary:focus-visible,
 }
 
 @media (max-width: 48em) {
+  .pel-search,
+  .pel-legal,
+  .pel-collections,
   .pel-journal__inner,
   .pel-article__inner {
-    padding: 26px 20px 64px;
+    padding: 26px var(--page-gutter) 64px;
+  }
+  .pel-search__title,
+  .pel-legal__title,
+  .pel-collections__title {
+    margin: 0 0 20px;
+    line-height: 1.1;
+  }
+  .pel-search__btn {
+    padding-inline: 18px;
+  }
+  .pel-legal__back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+  .pel-subhero:not(.pel-subhero--full) {
+    min-height: 32svh;
+    padding: 0;
+  }
+  .pel-subhero__inner {
+    padding-block: 32px;
   }
   .pel-journal__grid {
     grid-template-columns: 1fr;

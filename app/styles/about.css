@@ -164,3 +164,19 @@
     object-position: center 38%;
   }
 }
+
+@media (max-width: 48em) {
+  .pel-scene__center {
+    padding-inline: var(--page-gutter);
+  }
+  .pel-mission__panel {
+    padding: var(--section-y) var(--page-gutter) calc(var(--section-y) + 7vw);
+  }
+  .pel-mission__body {
+    margin-top: 24px;
+  }
+  /* The star shares the copy panel with the last lines of text. */
+  .pel-mission__cloud--r {
+    display: none;
+  }
+}
