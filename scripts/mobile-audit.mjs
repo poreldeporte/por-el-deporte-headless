@@ -21,7 +21,7 @@ mkdirSync(OUT, {recursive: true});
 // happily report "no problems" on a page that renders nothing at all — which is
 // exactly what happened when a PageLayout edit dropped <main>{children}</main>.
 const ROUTES = [
-  ['home', '/', '.pel-hero'],
+  ['home', '/', '.pel-rack'],
   ['about', '/about', '.pel-subhero'],
   ['app', '/app', '.pel-app-hero'],
   ['shop', '/collections/all-products', '.pel-shop__grid'],

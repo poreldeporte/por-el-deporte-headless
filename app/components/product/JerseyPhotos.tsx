@@ -53,7 +53,7 @@ export function JerseyPhotos({
             height={action ? 1536 : 1024}
             alt={decorative ? '' : alt}
             loading={priority ? 'eager' : 'lazy'}
-            fetchPriority={priority ? 'high' : 'auto'}
+            {...(priority ? {fetchpriority: 'high'} : {})}
             decoding="async"
           />
         );

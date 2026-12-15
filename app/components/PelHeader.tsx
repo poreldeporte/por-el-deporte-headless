@@ -1,14 +1,8 @@
-import {useEffect, useState} from 'react';
 import {Link, NavLink, useLocation} from 'react-router';
 import {CartButton} from '~/components/home/CartButton';
 import {PelPartnerLogo} from '~/components/PelPartnerLogo';
 import {PelMarquee, MARQUEE_ITEMS} from '~/components/PelMarquee';
 
-/**
- * The global site header for non-home pages — a solid branded bar. (The homepage
- * uses its own transparent nav layered over the hero.) Uses the shared cart
- * button so the count + drawer behave identically everywhere.
- */
 const navClass = ({isActive}: {isActive: boolean}) =>
   isActive ? 'is-active' : undefined;
 
@@ -18,38 +12,22 @@ const JERSEY_MARQUEE_ITEMS = [
   {id: 'preorder', text: 'Jerseys in Production · Preorders Closed'},
 ];
 
-export function PelHeader({floating = false}: {floating?: boolean} = {}) {
-  const isJerseyPage = useLocation().pathname.replace(/\/$/, '') === '/products/club-jersey';
-  // The homepage has no header of its own — its nav is absolutely positioned
-  // over the hero and scrolls away, leaving nothing to navigate or reach the
-  // cart with. In `floating` mode the same header is fixed off-screen and slides
-  // in once the hero is behind you, so every page keeps a header at all times.
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    if (!floating) return;
-    let ticking = false;
-    const read = () => {
-      ticking = false;
-      setShown(window.scrollY > window.innerHeight * 0.7);
-    };
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(read);
-    };
-    read();
-    window.addEventListener('scroll', onScroll, {passive: true});
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [floating]);
+const TEE_MARQUEE_ITEMS = MARQUEE_ITEMS.map((item) =>
+  item.id.startsWith('jersey') ? {...item, text: 'All Tees'} : item,
+);
 
-  const className = floating
-    ? `pel-siteheader pel-siteheader--floating${shown ? ' is-shown' : ''}`
-    : 'pel-siteheader';
+export function PelHeader() {
+  const path = useLocation().pathname.replace(/\/$/, '') || '/';
+  const items =
+    path === '/'
+      ? TEE_MARQUEE_ITEMS
+      : path === '/products/club-jersey'
+        ? JERSEY_MARQUEE_ITEMS
+        : MARQUEE_ITEMS;
 
   return (
-    <header className={className}>
-      {/* Make the closed preorder status clear on the jersey page. */}
-      <PelMarquee items={isJerseyPage ? JERSEY_MARQUEE_ITEMS : MARQUEE_ITEMS} />
+    <header className="pel-siteheader">
+      <PelMarquee items={items} />
       <div className="pel-siteheader__inner">
         <nav className="pel-siteheader__links" aria-label="Primary">
           <NavLink to="/" end className={navClass}>
@@ -68,7 +46,15 @@ export function PelHeader({floating = false}: {floating?: boolean} = {}) {
         <div className="pel-siteheader__actions">
           <Link to="/account" className="pel-pill pel-hide-mobile">
             Account
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
               <circle cx="12" cy="8" r="3.4" />
               <path d="M5.5 20c.5-3.5 3.5-5 6.5-5s6 1.5 6.5 5" />
             </svg>

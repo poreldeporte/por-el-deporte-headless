@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wire" x2=".35" y2="1">
+      <stop stop-color="#907041"/>
+      <stop offset=".14" stop-color="#e8d2a2"/>
+      <stop offset=".25" stop-color="#b5945b"/>
+      <stop offset=".42" stop-color="#fff4d9"/>
+      <stop offset=".54" stop-color="#82623c"/>
+      <stop offset=".81" stop-color="#dfbc7c"/>
+      <stop offset="1" stop-color="#996e3c"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#755130"/>
+      <stop offset=".2" stop-color="#bb965d"/>
+      <stop offset=".4" stop-color="#fae8bb"/>
+      <stop offset=".75" stop-color="#c8a465"/>
+      <stop offset="1" stop-color="#846435"/>
+    </linearGradient>
+    <linearGradient id="maple" x2=".06" y2="1">
+      <stop stop-color="#f0d4a6"/>
+      <stop offset=".24" stop-color="#dcb27e"/>
+      <stop offset=".46" stop-color="#d4a572"/>
+      <stop offset=".74" stop-color="#b37c4d"/>
+      <stop offset="1" stop-color="#935736"/>
+    </linearGradient>
+    <path id="hook" d="M80 22C89 4 120 10 120 33C120 55 100 54 100 76V91" fill="none"/>
+    <path id="body" d="M0 179Q28 164 44 114Q48 100 60 100H140Q152 100 156 115Q171 162 200 179V200H0Z"/>
+    <clipPath id="neck"><use href="#body"/></clipPath>
+  </defs>
+  <use href="#hook" stroke="#76522d" stroke-width="5"/>
+  <use href="#hook" stroke="url(#wire)" stroke-width="3.45"/>
+  <rect x="92" y="86" width="16" height="19" rx="3" fill="url(#brass)" stroke="#936f48"/>
+  <use href="#body" fill="url(#maple)" stroke="#a57a50" stroke-width="1.5"/>
+  <g clip-path="url(#neck)" fill="none">
+    <path d="M16 119Q51 109 102 113T185 110M10 135Q62 113 104 119T200 118M12 154Q83 137 109 143T200 132M0 164Q45 144 68 149T200 143M23 162Q76 153 111 159T196 151M-4 179Q66 157 103 167T201 161" stroke="#975226" stroke-width="1.5" opacity=".22"/>
+    <path d="M12 128Q64 111 110 116T183 112M0 143Q71 123 110 129T185 126M5 148Q72 132 124 138T190 131M0 159Q55 142 86 147T190 141" stroke="#ffe9c0" stroke-width="2" opacity=".28"/>
+    <path d="M20 153Q36 129 45 111Q48 104 61 104H139Q150 104 154 114" stroke="#fff1cf" stroke-width="3" opacity=".76"/>
+    <path d="M82 134v-12h4a3.6 3.6 0 0 1 0 7.2h-4M103 122h-7v12h7m-7-6h6m7-6h3q6 0 6 6t-6 6h-3Z" stroke="#764a2a" stroke-width="2.1"/>
+  </g>
+</svg>

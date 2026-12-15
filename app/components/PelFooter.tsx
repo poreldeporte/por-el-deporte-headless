@@ -14,7 +14,7 @@ const FOOTER_COLS: {h: string; items: FooterLink[]}[] = [
     h: 'Shop',
     items: [
       {t: 'The Club Jersey', to: '/products/club-jersey'},
-      {t: 'Tropical Tees', to: '/collections/all-tees'},
+      {t: 'All Tees', to: '/collections/all-tees'},
       // "Official Kits" pointed here and the collection has zero products, so
       // every page in the site linked to an empty shelf. Put it back once the
       // collection has something in it.
@@ -202,13 +202,7 @@ export function PelFooter() {
         </div>
         <div className="pel-footer__rule" />
         <p className="pel-footer__legal">
-          {/* Was "every tee or hat you snag supports our community: building
-              events, uniting fans, and spreading sunny soccer passion" — three
-              abstractions and a phrase no one has ever said aloud. What the
-              money actually does is concrete, so it says that instead. */}
-          Founded in 2014 in Key Biscayne, FL. Free shipping on U.S. orders. What
-          you buy pays for pitch time, balls and the next match. The games have
-          always been free to turn up to and we would like to keep it that way.
+          Founded in 2014 in Key Biscayne, FL. Free shipping on U.S. orders.
         </p>
         <p className="pel-footer__credit">
           Design by{' '}

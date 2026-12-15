@@ -934,10 +934,7 @@ function OneGame() {
           </p>
           {/* Set apart and quieter, and arriving a beat after the line above it. */}
           <p className="pel-app-onegame__pricing" data-reveal>
-            <b>And it’s free.</b> Free for your community, free for your
-            players, not a trial. The kit and the merch pay for pitch time,
-            balls and the next match. The games have always been free to turn up
-            to, and we’d like to keep it that way.
+            <b>The app is free</b> for organizers and players.
           </p>
           {/* Relocated from the deleted "Four things it won't do". It is the
               page's only statement of platform, and the web app's only link. */}

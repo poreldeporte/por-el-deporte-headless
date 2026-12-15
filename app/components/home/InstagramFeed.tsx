@@ -45,7 +45,7 @@ export function InstagramFeed() {
             rel="noopener noreferrer"
             className="pel-ig__card"
             style={{transform: `rotate(${p.rot}deg)`}}
-            aria-label="View this post on Instagram"
+            aria-label={`${p.alt}. Visit @poreldeporte on Instagram`}
           >
             <div className="pel-ig__inner">
               {/* Tiles render at roughly 170-340px. They were all hardcoded to

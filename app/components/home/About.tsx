@@ -1,11 +1,7 @@
 import type {CSSProperties} from 'react';
 import {Link} from 'react-router';
 
-/**
- * "Founded in 2014…" — a cloud-clipped photo collage + brand statement.
- * Photos are editorial brand imagery (Shopify-hosted). They can later move to a
- * metaobject so the team can swap them without a deploy.
- */
+/** Community photos from the club's Shopify library. */
 const COLLAGE: {
   pos: CSSProperties;
   dx: number;
@@ -47,13 +43,13 @@ const COLLAGE: {
 
 export function About() {
   return (
-    <section className="pel-about" aria-label="About Por El Deporte">
-      <h2 className="pel-about__title" data-reveal>
-        Founded in 2014 by a Group
-        <br />
-        of Friends United by Their
-        <br />
-        Love for the Game
+    <section
+      id="community"
+      className="pel-about"
+      aria-labelledby="community-title"
+    >
+      <h2 id="community-title" className="pel-about__title" data-reveal>
+        Football with friends
       </h2>
 
       <div className="pel-about__grid">
@@ -72,50 +68,52 @@ export function About() {
                 className="pel-collage__shadow"
                 style={{transform: c.shadow}}
               />
-              <div className="pel-collage__frame" style={{background: c.backer}}>
+              <div
+                className="pel-collage__frame"
+                style={{background: c.backer}}
+              >
                 <img src={c.img} alt={c.alt} loading="lazy" />
               </div>
             </div>
           ))}
         </div>
 
-        <div className="pel-about__body">
-          <p className="pel-about__lead" data-reveal>
-            We started as a few friends who wanted a good game. Now it&rsquo;s a
-            whole community, and we&rsquo;re glad you found us.
+        <div className="pel-about__body" data-reveal>
+          <p className="pel-about__lead">
+            A lot of us met playing soccer in Key Biscayne. Now we hang out even
+            when nobody brings a ball.
           </p>
-          <div className="pel-about__meta">
-            <div className="pel-about__cta">
-              <Link to="/about" className="pel-btn-outline" prefetch="intent">
-                Our Mission
-              </Link>
-              <Link
-                to="/about"
-                className="pel-icon-btn"
-                aria-label="Our mission"
-                prefetch="intent"
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                  <path d="M7 17L17 7M8.5 7H17v8.5" />
-                </svg>
-              </Link>
-            </div>
-            {/* This row used to lead with a 4-of-5 star rating. There is no
-                review system behind the site, so the rating was invented — it
-                came out rather than being restated as a claim we can't back. */}
-            <div className="pel-about__rating">
-              <a
-                href="https://www.instagram.com/poreldeporte/"
-                target="_blank"
-                rel="noreferrer"
-                className="pel-follow"
-              >
-                Follow @poreldeporte
-              </a>
-            </div>
-          </div>
+          <p className="pel-about__copy">
+            We started Por El Deporte in 2014. We host pickup games, watch
+            parties and community events. We design our own clothes, too.
+          </p>
+          <Link to="/about" className="pel-btn-outline" prefetch="intent">
+            Our story <span aria-hidden="true">↗</span>
+          </Link>
+          <Link to="/app" className="pel-about__app">
+            <img
+              src="/icon-96.png"
+              width={48}
+              height={48}
+              loading="lazy"
+              alt=""
+            />
+            <span>
+              <strong>Por El Deporte App</strong>
+              Organize a game, pick teams and keep score.
+            </span>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </Link>
         </div>
       </div>
     </section>

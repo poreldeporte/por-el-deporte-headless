@@ -75,7 +75,7 @@ const CLOUDS: {pos: CSSProperties; text: string}[] = [
   {pos: {left: '1%', top: '52%', width: '195px', height: '152px'}, text: '100% ring-spun cotton'},
   {pos: {right: '2%', top: '54%', width: '195px', height: '152px'}, text: 'Made and worn in Miami'},
   {pos: {left: '4%', bottom: '2%', width: '205px', height: '160px'}, text: 'Free shipping, about a week'},
-  {pos: {right: '4%', bottom: '1%', width: '205px', height: '160px'}, text: 'Every order helps fund our games'},
+  {pos: {right: '4%', bottom: '1%', width: '205px', height: '160px'}, text: 'Football with friends since 2014'},
 ];
 
 const SHOP_URL = '/collections/all-products';

@@ -1,5 +1,5 @@
 import {Await, useLocation} from 'react-router';
-import {Suspense} from 'react';
+import {Suspense, useEffect, useState} from 'react';
 import type {
   CartApiQueryFragment,
   FooterQuery,
@@ -22,13 +22,21 @@ interface PageLayoutProps {
 }
 
 export function PageLayout({cart, children = null}: PageLayoutProps) {
-  // Only the homepage carries its own transparent nav over a full-bleed hero;
-  // every other page gets the solid branded PelHeader. (About used to be in this
-  // list because it cloned that hero — it now uses the design's subpage banner,
-  // which sits BELOW the standard header, same as the Shop banner.) The branded
-  // footer, cart FAB, and cloud clip-path defs are global.
   const {pathname} = useLocation();
-  const ownsHero = pathname === '/';
+  const [pastRack, setPastRack] = useState(false);
+
+  // On small screens keep the community button out of the way of Quick Shop.
+  // Bring it back once the visitor scrolls down to the club sections.
+  useEffect(() => {
+    if (pathname !== '/') return;
+    const rack = document.querySelector('.pel-rack');
+    if (!rack) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setPastRack(!entry.isIntersecting);
+    });
+    observer.observe(rack);
+    return () => observer.disconnect();
+  }, [pathname]);
 
   // Scroll motion for the whole site. It used to be called from _index and
   // ShopPage only, which is why everything else sat still.
@@ -43,24 +51,16 @@ export function PageLayout({cart, children = null}: PageLayoutProps) {
           menu's links from every page's HTML; they pointed at empty Shopify
           pages, which was the site's only crawl path to them. */}
       <CartAside cart={cart} />
-      {/* The homepage gets the same header, fixed and revealed on scroll, so
-          it is never left without navigation once the hero is gone. */}
-      <PelHeader floating={ownsHero} />
+      <PelHeader />
       <main>{children}</main>
       <PelFooter />
-      {/* Cart lives in the sticky header, which is now on every page including
-          the homepage, so a floating cart button was a second control for the
-          same thing in the same viewport. The community panel keeps the corner
-          — it has no other entry point. */}
-      {/* --redundant is wired here rather than decoration: pel-chrome.css
-          already defines `.pel-fabs--redundant .pel-fab { display: none }`
-          inside its 48em block for exactly this reason — every page but the
-          homepage shows CART in the sticky header at all times, so a fixed
-          bottom-right button is redundant there AND covers whatever is under
-          it. The modifier was never applied, so on phones it was sitting on
-          live body copy at 12 of 30 scroll stops on /app. The homepage keeps
-          its FAB: its nav is absolute over the hero and scrolls away. */}
-      <div className={ownsHero ? 'pel-fabs' : 'pel-fabs pel-fabs--redundant'}>
+      <div
+        className={
+          pathname === '/' && pastRack
+            ? 'pel-fabs'
+            : 'pel-fabs pel-fabs--redundant'
+        }
+      >
         <CommunityPanel />
       </div>
     </Aside.Provider>
