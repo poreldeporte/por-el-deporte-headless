@@ -1,5 +1,6 @@
 /* The garment width sets the scale of the wood, hardware and clothing. */
 .pel-rack {
+  scroll-margin-top: var(--sticky-header-height);
   --piece: min(33vw, clamp(265px, 74svh - 214px, 570px));
   /* Keep space for both arrows inside the same width as the store sections. */
   --rail: min(78vw, 88vw - 120px, 2.8 * var(--piece), var(--container) - 200px);
@@ -586,13 +587,6 @@
   .pel-rack {
     min-height: 0;
     padding-block: clamp(18px, 3svh, 30px) var(--section-y);
-    scroll-margin-top: 108px;
-  }
-}
-
-@media (max-width: 48em), (max-height: 33em) {
-  .pel-rack {
-    scroll-margin-top: 54px;
   }
 }
 
@@ -1357,14 +1351,6 @@
   }
 }
 
-@media (max-width: 34.99em) and (max-height: 43em) {
-  body:has(main > .pel-rack) .pel-siteheader {
-    --announcement-height: 0px;
-  }
-  body:has(main > .pel-rack) .pel-siteheader .pel-marquee {
-    display: none;
-  }
-}
 @media (max-width: 34.99em) and (max-height: 39em) {
   .pel-rack[data-inspect='true'] {
     --piece: clamp(134px, 100svh - 435px, 181px);

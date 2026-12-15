@@ -552,7 +552,7 @@ body:has(.pel-home) {
 /* ===== About (collage + statement) ===== */
 .pel-about {
   background: var(--pel-cream);
-  scroll-margin-top: 108px;
+  scroll-margin-top: var(--sticky-header-height);
 }
 .pel-about__title {
   margin: 0 auto var(--section-gap);
@@ -1380,9 +1380,6 @@ body:has(.overlay.expanded) .pel-fab {
   }
   .pel-rail__ph {
     animation: none;
-  }
-  .pel-about {
-    scroll-margin-top: 54px;
   }
   .pel-about__grid,
   .pel-press__inner {
