@@ -499,3 +499,71 @@ aside .aside__body:has(.cart-main) {
   color: var(--pel-cream);
 }
 
+@media (max-width: 48em), (max-height: 33em) {
+  aside header {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  aside header h3 {
+    font-size: 24px;
+  }
+  aside header .close {
+    flex: none;
+  }
+  aside .aside__body {
+    margin-top: 0;
+  }
+  .pel-cartnote {
+    padding: 12px 0;
+  }
+  .cart-line-inner {
+    gap: 12px;
+  }
+  .cart-line__media {
+    width: clamp(70px, 21vw, 96px);
+  }
+  .cart-line__head {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .cart-line-quantity {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-top: 10px;
+  }
+  .cart-line-quantity__stepper {
+    padding: 0;
+  }
+  .cart-line-quantity__stepper button[name$='-quantity'] {
+    width: 44px;
+    height: 44px;
+  }
+  .cart-summary-aside {
+    padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+  }
+}
+
+/* In landscape a pinned summary can leave just a sliver of the product.
+   Let the whole drawer body scroll as one, keeping the close button fixed. */
+@media (max-height: 33em) {
+  aside header {
+    padding-block: 6px;
+  }
+  aside .aside__body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  aside .cart-main,
+  aside .cart-main .cart-details {
+    flex: none;
+    overflow: visible;
+  }
+  aside .cart-line {
+    padding: 10px 0;
+  }
+  .cart-summary-aside {
+    padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+}
+

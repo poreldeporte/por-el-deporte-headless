@@ -1382,7 +1382,7 @@ body:has(.overlay.expanded) .pel-fab {
     animation: none;
   }
   .pel-about {
-    scroll-margin-top: 152px;
+    scroll-margin-top: 54px;
   }
   .pel-about__grid,
   .pel-press__inner {
@@ -1451,9 +1451,13 @@ body:has(.overlay.expanded) .pel-fab {
   }
   .pel-newsletter {
     position: static;
-    transform: rotate(-2deg);
+    transform: none;
+    padding: 8px 8px 8px 16px;
     width: 100%;
     margin: 24px auto 0;
+  }
+  .pel-newsletter__btn {
+    padding-inline: 16px;
   }
   /* ===== Mobile ergonomics (Playwright audit) =====
      These live here rather than pel-chrome.css because home.css is linked last,
@@ -1482,6 +1486,18 @@ body:has(.overlay.expanded) .pel-fab {
     align-items: center;
   }
 
+}
+@media (max-width: 64em), (max-height: 33em) {
+  /* Keep Safari at the current zoom when the field gets focus. */
+  .pel-newsletter__input {
+    font-size: 16px;
+    text-transform: none;
+    letter-spacing: normal;
+    padding-inline: 0;
+  }
+  .pel-newsletter__input::placeholder {
+    font-size: 12px;
+  }
 }
 @media (max-width: 30em) {
   .pel-rail__count {

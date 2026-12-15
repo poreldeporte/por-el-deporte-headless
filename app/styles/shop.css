@@ -328,8 +328,29 @@
 }
 
 @media (max-width: 48em) {
+  .pel-shop__banner {
+    min-height: 32svh;
+    padding: 0;
+  }
+  .pel-shop__banner-inner {
+    padding: 32px var(--page-gutter);
+  }
+  .pel-shop__eyebrow {
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+  .pel-shop__title {
+    font-size: clamp(36px, 10.5vw, 52px);
+    text-wrap: balance;
+  }
+  .pel-shop__sub {
+    margin-top: 16px;
+    font-size: 12px;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
   .pel-shop__filter {
-    padding: 28px 0 6px;
+    padding: 18px 0 4px;
   }
   /* Six categories wrapped onto two rows on a phone — a 98px block of pills
      above the grid, pushing the first product most of the way off screen. One

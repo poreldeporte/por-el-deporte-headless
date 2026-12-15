@@ -31,11 +31,36 @@ const ROUTES = [
   ['policies', '/policies', '.pel-legal'],
 ];
 
-// 390 = iPhone 14/15, 360 = common Android floor, 768 = tablet boundary
+// Include a short screen and the tall phone where a centered rack left a void.
 const VIEWPORTS = [
-  ['390', 390, 844],
+  ['320', 320, 568],
   ['360', 360, 800],
+  ['390', 390, 844],
+  ['440', 440, 956],
+  ['short-landscape', 568, 320],
+  ['landscape', 844, 390],
+  ['tablet', 820, 1180],
 ];
+
+// Page width alone misses controls clipped by the storefront's overflow rules.
+const checkControls = () => {
+  const rect = (selector) => document.querySelector(selector)?.getBoundingClientRect();
+  const issues = [];
+  const rod = rect('.pel-rack__rod');
+  const header = rect('.pel-siteheader');
+  if (rod && header && window.innerHeight > window.innerWidth) {
+    const gap = Math.round(rod.top - header.bottom);
+    if (gap < 0 || gap > 48) issues.push(`Rack gap is ${gap}px`);
+  }
+  const shop = rect('.pel-rack__actions .pel-rack__product');
+  if (shop && shop.bottom > window.innerHeight) issues.push('Quick Shop falls below the fold');
+  const search = rect('.pel-search__btn');
+  if (search && search.right > window.innerWidth) issues.push('Search is clipped');
+  const stats = rect('.pel-pdp__main > .pel-pdp__stats');
+  const buy = rect('.pel-pdp__buy');
+  if (stats && buy && stats.top < buy.bottom) issues.push('Product details precede buying options');
+  return issues;
+};
 
 const probe = () => {
   const vw = document.documentElement.clientWidth;
@@ -149,6 +174,10 @@ for (const [vname, w, h] of VIEWPORTS) {
     console.log(`\n=== ${name} @${vname}  (vw ${r.vw}, scrollWidth ${r.scrollWidth})`);
     if (!hasContent) { problems++; console.log(`  ⚠ PAGE DID NOT RENDER: "${must}" missing`); }
     if (!footer) { problems++; console.log('  ⚠ FOOTER MISSING'); }
+    for (const issue of await page.evaluate(checkControls)) {
+      problems++;
+      console.warn(`  ⚠ ${issue}`);
+    }
     if (overflow > 1) {
       problems++;
       console.log(`  ⚠ HORIZONTAL OVERFLOW: +${overflow}px`);
