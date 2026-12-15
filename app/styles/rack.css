@@ -1,0 +1,1385 @@
+/* The garment width sets the scale of the wood, hardware and clothing. */
+.pel-rack {
+  --piece: min(33vw, clamp(265px, 74svh - 214px, 570px));
+  --rail: min(78vw, 88vw - 120px, 2.8 * var(--piece));
+  --ease: cubic-bezier(0.22, 0.7, 0.22, 1);
+  --slide: 410ms var(--ease);
+  --unfold: 440ms var(--ease);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100svh - 109px);
+  padding: 34px 0 40px;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #fffaf0,
+    var(--pel-cream) 72%
+  );
+}
+
+.pel-rack button {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pel-rack :focus-visible {
+  outline: 3px solid var(--pel-blue);
+  outline-offset: 5px;
+}
+
+.pel-rack__stage {
+  container-type: inline-size;
+  position: relative;
+  width: var(--rail);
+  height: 1.07em;
+  font-size: var(--piece);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A satin brass tube suspended from two fine vertical stays. */
+.pel-rack__rod {
+  position: absolute;
+  top: 0.022em;
+  left: -3%;
+  width: 106%;
+  height: 0.02em;
+  border-radius: 0.005em;
+  background:
+    linear-gradient(
+      90deg,
+      #77533540,
+      transparent 11%,
+      #fff5d44d 27%,
+      transparent 46%,
+      #77533515 70%,
+      #fff9dd4a 86%,
+      #70523033
+    ),
+    linear-gradient(
+      #967746,
+      #c7aa77 11%,
+      #faeac2 27%,
+      #e2cc9f 43%,
+      #c2a16a 64%,
+      #a68956 81%,
+      #947341 93%,
+      #d7bd8c
+    );
+  box-shadow: 0 0.007em 0.012em #714c2421;
+}
+
+.pel-rack__rod::before,
+.pel-rack__rod::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 0.008em;
+  height: 100svh;
+  background: linear-gradient(
+    90deg,
+    #9e8050,
+    #f9e8be 37%,
+    #b69a68 77%,
+    #907245
+  );
+  border-bottom: 0.008em solid #b49362;
+}
+
+.pel-rack__rod::before {
+  left: 0.055em;
+}
+
+.pel-rack__rod::after {
+  right: 0.055em;
+}
+
+/* Each slot keeps a fixed layout width. Move the button and expand only its
+   hit area so the hook, the fabric and the pointer target travel together. */
+.pel-rack .pel-rack__slot {
+  --open: 0.92em;
+  --side: var(--desktop-side);
+  --step: calc((100cqw - var(--open)) / var(--folded));
+  --x: calc(
+    var(--index) * var(--step) + var(--open) / 2 + var(--side) *
+      (var(--open) - var(--step)) / 2
+  );
+  --turn: calc(var(--side) * (66deg + var(--distance) * 2deg));
+  --size: calc(0.908 - var(--distance) * 0.014);
+  --tilt: calc(var(--side) * -0.7deg);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--step);
+  height: 94%;
+  z-index: var(--layer);
+  transform: translate3d(calc(var(--x) - 50%), 0, 0);
+  font-size: inherit;
+  touch-action: pan-y pinch-zoom;
+  transition:
+    transform var(--slide),
+    opacity 260ms;
+}
+
+.pel-rack__slot::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc((var(--step) - var(--open)) / 2);
+  clip-path: inset(0 calc((var(--open) - var(--step)) / 2));
+  transition: clip-path var(--slide);
+}
+
+.pel-rack .pel-rack__slot[data-active='true'] {
+  --turn: 0deg;
+  --size: 1;
+  --tilt: 0deg;
+}
+
+.pel-rack__slot[data-active='true']::before {
+  clip-path: inset(0 0);
+}
+
+.pel-rack__slot:focus-visible {
+  outline: none;
+}
+
+.pel-rack__slot:focus-visible::before {
+  box-shadow: inset 0 0 0 2px var(--pel-blue);
+  border-radius: 12px;
+}
+
+.pel-rack__hanger {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1em;
+  height: 1.1em;
+  pointer-events: none;
+  transform: translateX(calc(-50% + var(--pull, 0px)));
+  transition: transform 340ms var(--ease);
+}
+
+.pel-rack__slot:active .pel-rack__hanger {
+  transition-duration: 50ms;
+}
+
+.pel-rack__slot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+/* The hook stays wrapped around the rail as the wood turns below it. */
+.pel-rack__slot .pel-rack__hook {
+  position: absolute;
+  width: 20%;
+  left: 40%;
+  top: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 39%,
+    55% 39%,
+    55% 50.5%,
+    45% 50.5%,
+    45% 39%,
+    0 39%
+  );
+}
+
+.pel-rack__swing {
+  position: absolute;
+  top: calc(0.1 * var(--piece));
+  left: calc(50% - 0.5em);
+  width: 1em;
+  height: 1em;
+  transform-origin: 50% 0;
+  transform: rotate(var(--tilt));
+  transition:
+    transform 520ms cubic-bezier(0.24, 1.4, 0.35, 1),
+    font-size var(--unfold);
+}
+
+/* A sliver of the garment's own fabric stays beneath the hook when both
+   faces are edge-on. It sits behind the turning faces at every angle. */
+.pel-rack__swing::before {
+  content: '';
+  position: absolute;
+  left: 47%;
+  width: 6%;
+  height: 0.875em;
+  transform-origin: 50% 0;
+  transform: scale(var(--size));
+  transition: transform var(--unfold);
+  clip-path: polygon(
+    37% 0,
+    63% 0,
+    67% 6%,
+    79% 11%,
+    98% 18%,
+    99% 32%,
+    78% 42%,
+    75% 73%,
+    82% 99%,
+    63% 100%,
+    20% 99%,
+    26% 61%,
+    23% 44%,
+    4% 38%,
+    0 21%,
+    16% 12%,
+    34% 6%
+  );
+  background:
+    linear-gradient(
+      90deg,
+      #170c0666,
+      #130c0660 22%,
+      #fff2 33%,
+      #1e150e33 57%,
+      #0006 75%,
+      transparent 79%,
+      #25191296
+    ),
+    linear-gradient(#dfbe90, #b78653 0.05em, transparent 0.052em),
+    var(--edge-photo) 27% -0.085em / 1em 1.09em no-repeat;
+}
+
+.pel-rack__turn {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: perspective(6.3em) rotateY(var(--turn)) scale(var(--size));
+  transition: transform var(--unfold);
+}
+
+/* Matrix interpolation takes the shortest arc from the back of the shirt
+   to either side of the rail. */
+.pel-rack__slot[data-flip='true'] .pel-rack__turn {
+  transition-duration: 520ms;
+  transform: perspective(6.3em)
+    matrix3d(-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1)
+    scale(var(--size));
+}
+
+/* Composite the neck behind the fabric on each face, then rotate the whole
+   face. Separate Z offsets can expose the hanger when the shirt is edge-on. */
+.pel-rack__face {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  backface-visibility: hidden;
+}
+
+.pel-rack__face[data-reverse='true'] {
+  transform: rotateY(180deg);
+}
+
+.pel-rack__wood {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.21em;
+  top: -0.1em;
+  height: 0.2em;
+  /* The hook is fixed to the rail. Only the wood turns under the collar. */
+  clip-path: inset(50% 0 0);
+}
+
+.pel-rack__wood img {
+  height: 100%;
+}
+
+.pel-rack__shirt {
+  --sleeve: 19.7%;
+  --drop: 16deg;
+  --fold: 0.79;
+  position: absolute;
+  top: -0.022em;
+  left: 0;
+  width: 100%;
+  transition: filter 200ms var(--ease);
+}
+
+/* Fold each short sleeve from its own shoulder seam. The central panel keeps
+   the product print intact, with a subpixel overlap to seal the joins. */
+.pel-rack__slot[data-active='true'] .pel-rack__shirt {
+  --drop: 0deg;
+  --fold: 1;
+  filter: drop-shadow(0.009em 0.013em 0.014em #43291730);
+}
+.pel-rack__fabric {
+  display: block;
+}
+.pel-rack__fabric img {
+  clip-path: inset(0 calc(var(--sleeve) - 0.4px));
+}
+.pel-rack__fabric::before,
+.pel-rack__fabric::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--photo) center / contain no-repeat;
+  transform-origin: var(--sleeve) 50%;
+  clip-path: inset(0 calc(100% - var(--sleeve) - 0.45px) 0 0);
+  transform: skewY(calc(-1 * var(--drop)))
+    scaleX(calc(var(--fold) + var(--side) * 0.18));
+  transition: transform var(--unfold);
+}
+.pel-rack__fabric::after {
+  transform-origin: calc(100% - var(--sleeve)) 50%;
+  clip-path: inset(0 0 0 calc(100% - var(--sleeve) - 0.45px));
+  transform: skewY(var(--drop)) scaleX(calc(var(--fold) - var(--side) * 0.18));
+}
+.pel-rack__slot .pel-rack__face[data-reverse='true'] .pel-rack__shirt {
+  --sleeve: 0%;
+}
+.pel-rack__face[data-reverse='true'] .pel-rack__fabric::before,
+.pel-rack__face[data-reverse='true'] .pel-rack__fabric::after {
+  content: none;
+}
+
+.pel-rack .pel-rack__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: default;
+}
+
+.pel-rack[data-inspect='true'] .pel-rack__slot[data-active='true'] {
+  --x: calc(50cqw - var(--shirt-offset));
+  /* The slot is as tall as the hanging tag. Account for the fixed hook,
+     neck overlap and the transparent margin below the photographed hem. */
+  --aligned-width: min(
+    (100cqh - 0.1 * var(--piece)) / (var(--hem) - 0.022),
+    var(--room)
+  );
+  --photo-width: var(--aligned-width);
+  container-type: size;
+  height: 100%;
+}
+
+.pel-rack[data-inspect='true'] .pel-rack__slot[data-active='true']::before {
+  inset-inline: calc(50% - var(--photo-width) / 2);
+}
+
+.pel-rack[data-inspect='true']
+  .pel-rack__slot[data-active='true']
+  .pel-rack__swing {
+  font-size: var(--photo-width);
+}
+
+.pel-rack[data-inspect='true'] .pel-rack__slot[data-active='false'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Inside Quick Shop the next tee belongs on the same hook. Moving it all
+   the way from its rack position used to send it through the price tag. */
+.pel-rack[data-swapped='true'] .pel-rack__slot {
+  transition: none;
+}
+.pel-rack[data-swapped='true'] .pel-rack__slot[data-active='true'] {
+  animation: rack-reveal 210ms var(--ease);
+}
+
+.pel-rack[data-inspect='true']
+  .pel-rack__slot[data-active='true'][data-single='true'] {
+  cursor: default;
+}
+
+.pel-rack__caption {
+  margin-top: clamp(20px, 3.5svh, 54px);
+  text-align: center;
+}
+
+.pel-rack__details h2 {
+  text-transform: uppercase;
+  margin: 0;
+  font: 650 clamp(34px, 3.4vw, 58px) / 1.02 var(--font-display);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.pel-rack__details p {
+  margin-top: 9px;
+  font: 700 12px / 1.4 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.pel-rack__details p span {
+  margin: 0 5px;
+  color: var(--pel-orange-ink);
+}
+
+.pel-rack__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.pel-rack svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pel-rack .pel-rack__pill,
+.pel-rack .pel-rack__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border: 1.5px solid var(--pel-ink);
+  border-radius: 99px;
+  transition:
+    background 180ms,
+    color 180ms;
+}
+
+.pel-rack .pel-rack__pill {
+  gap: 12px;
+  padding-inline: 23px;
+  text-transform: uppercase;
+  font: 700 12px / 1 var(--font-body);
+  letter-spacing: 0.09em;
+  text-decoration: none;
+}
+
+.pel-rack .pel-rack__actions button:first-child:not(.pel-rack__product) {
+  min-width: 115px;
+}
+
+.pel-rack__pill svg {
+  width: 18px;
+}
+.pel-rack .pel-rack__product {
+  min-width: 175px;
+  color: var(--pel-cream);
+  background: var(--pel-ink);
+}
+
+.pel-rack .pel-rack__circle {
+  position: absolute;
+  top: 42%;
+  width: 46px;
+  z-index: 100;
+}
+
+.pel-rack__prev {
+  left: 3.5vw;
+}
+.pel-rack__prev svg {
+  transform: rotate(180deg);
+}
+.pel-rack__next {
+  right: 3.5vw;
+}
+.pel-rack .pel-rack__close {
+  top: 0;
+  right: 0;
+  background: var(--pel-cream);
+}
+
+@media (hover: hover) {
+  .pel-rack .pel-rack__circle:hover,
+  .pel-rack .pel-rack__pill:hover {
+    color: var(--pel-cream);
+    background: var(--pel-ink);
+  }
+  .pel-rack .pel-rack__product:hover {
+    background: var(--pel-blue);
+    border-color: var(--pel-blue);
+  }
+}
+
+@media (max-width: 48em),
+  (max-width: 60em) and (orientation: portrait),
+  (max-height: 31em) {
+  .pel-rack {
+    --piece: min(70vw, clamp(210px, 74svh - 255px, 550px));
+    --rail: 100vw;
+  }
+
+  .pel-rack__rod {
+    left: -11%;
+    width: 122%;
+  }
+
+  .pel-rack .pel-rack__slot {
+    --step: max(0.36em, 18cqw);
+    --size: 0.89;
+    display: var(--mobile-display);
+    --side: var(--mobile-side);
+    --turn: calc(var(--side) * 56deg);
+    z-index: var(--mobile-layer);
+    --x: calc(
+      50cqw + var(--mobile-offset) * var(--step) + var(--side) *
+        (var(--open) - var(--step)) / 2
+    );
+  }
+
+  .pel-rack__caption {
+    position: relative;
+    width: min(100%, 540px);
+    margin-top: 36px;
+  }
+
+  .pel-rack__details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 84px;
+    padding-inline: 68px;
+  }
+
+  .pel-rack__details h2 {
+    font-size: clamp(24px, 6.7vw, 35px);
+  }
+  .pel-rack__details p {
+    font-size: 10px;
+  }
+  .pel-rack .pel-rack__circle {
+    top: 19px;
+  }
+  .pel-rack__prev {
+    left: 14px;
+  }
+  .pel-rack__next {
+    right: 14px;
+  }
+  .pel-rack .pel-rack__close {
+    top: -18px;
+    right: 16px;
+  }
+  .pel-rack__actions {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 48em) {
+  .pel-rack {
+    min-height: calc(100svh - 153px);
+  }
+}
+
+@media (max-height: 39em) {
+  .pel-rack {
+    padding-block: 15px;
+  }
+  .pel-rack__caption {
+    margin-top: 12px;
+  }
+  .pel-rack__actions {
+    margin-top: 8px;
+  }
+}
+
+/* A phone turned sideways leaves room for the product controls beside the rail. */
+@media (min-width: 35em) and (max-height: 31em) {
+  .pel-rack {
+    --piece: min(35vw, clamp(160px, 100svh - 185px, 276px));
+    --rail: 50vw;
+    flex-direction: row;
+  }
+  .pel-rack__stage {
+    overflow: clip;
+    overflow-clip-margin: 10px;
+    mask-image: linear-gradient(90deg, black 92%, transparent);
+  }
+  .pel-rack__caption {
+    position: relative;
+    width: 50vw;
+    margin: 0;
+  }
+  .pel-rack__details {
+    padding-inline: 56px;
+  }
+  .pel-rack__details h2 {
+    font-size: 23px;
+  }
+  .pel-rack .pel-rack__circle {
+    top: 16px;
+  }
+  .pel-rack .pel-rack__close {
+    top: 0;
+    right: 8%;
+  }
+  .pel-rack__prev {
+    left: 9px;
+  }
+  .pel-rack__next {
+    right: 9px;
+  }
+  .pel-rack .pel-rack__pill {
+    padding-inline: 14px;
+  }
+  .pel-rack .pel-rack__product {
+    min-width: 157px;
+  }
+  main:has(> .pel-rack) ~ .pel-fabs {
+    display: none;
+  }
+}
+
+/* Close-up. The product and its paper tag share the same rail. */
+.pel-rack[data-inspect='true'] {
+  --tag-width: clamp(340px, 31vw, 470px);
+  --edge: calc(3.5vw + 46px);
+  --spread: min(
+    365px,
+    21.8vw,
+    50vw - var(--edge) - var(--tag-width) / 2 - 22px
+  );
+  --room: calc(50vw + var(--spread) - var(--tag-width) / 2 - var(--edge));
+  --shirt-offset: min(355px, 50vw - var(--edge) - var(--room) / 2);
+  padding-bottom: 56px;
+  /* On tall, narrow screens keep the tag short enough for the tee to
+     match it without a sleeve reaching the arrow or covering the tag. */
+  --cord: clamp(34px, min(100svh - 810px, 24vw - 267px), 110px);
+  --tag-gap: clamp(17px, min(2.45svh, 4vw - 33px), 30px);
+  --tag-pad: clamp(25px, 2.6vw, 42px);
+}
+.pel-rack[data-inspect='true'] .pel-rack__stage {
+  display: flow-root;
+  height: auto;
+}
+.pel-rack[data-inspect='true'] .pel-rack__caption {
+  display: contents;
+}
+.pel-rack[data-inspect='true'] .pel-rack__details,
+.pel-rack[data-inspect='true'] .pel-rack__actions {
+  display: none;
+}
+
+.pel-rack .pel-rack__hint {
+  position: absolute;
+  left: calc(50% - var(--shirt-offset));
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  white-space: nowrap;
+  font: 500 13px/1.25 var(--font-body);
+  color: #655e51;
+  animation: rack-reveal 300ms 150ms both;
+}
+.pel-rack__hint svg {
+  width: 16px;
+  height: 16px;
+}
+.pel-rack__hint span:last-child {
+  display: none;
+}
+.pel-rack .pel-rack__hint:hover {
+  color: var(--pel-ink);
+}
+@media (pointer: coarse), (max-width: 48em) {
+  .pel-rack__hint span:first-of-type {
+    display: none;
+  }
+  .pel-rack__hint span:last-child {
+    display: inline;
+  }
+}
+.pel-rack[data-inspect='true'] .pel-rack__close {
+  right: -4px;
+  top: calc(0.032 * var(--piece) - 23px);
+}
+
+@keyframes rack-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rack-tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.pel-rack__tag {
+  --notch: 36px;
+  --rule: #30241533;
+  --title: clamp(32px, 3.15vw, 51px);
+  --summary: clamp(13px, 1vw, 15px);
+  --copy-gap: 10px;
+  position: relative;
+  left: var(--spread);
+  z-index: 30;
+  width: var(--tag-width);
+  margin: calc(0.032 * var(--piece) + var(--cord)) auto 0;
+  font: 500 14px/1.5 var(--font-body);
+  color: var(--pel-ink);
+  filter: drop-shadow(0 2px 1px #51350a17) drop-shadow(3px 12px 16px #653a0614);
+  transform-origin: 50% calc(-1 * var(--cord));
+  animation: rack-tag-in 420ms var(--ease) both;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.pel-rack__paper {
+  padding: clamp(46px, 6svh, 64px) var(--tag-pad) var(--tag-gap);
+  background: linear-gradient(118deg, #fffef8, #fffaf0);
+  clip-path: polygon(
+    0 var(--notch),
+    var(--notch) 0,
+    calc(100% - var(--notch)) 0,
+    100% var(--notch),
+    100% 100%,
+    0 100%
+  );
+  border-radius: 3px;
+}
+
+.pel-rack__cord {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - 8px);
+  top: 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    #8b703d,
+    #f8dfaa 40%,
+    #90683a 80%,
+    #edcb85
+  );
+  box-shadow:
+    0 1px 2px #5c451d52,
+    inset 0 0 0 1px #86622f45;
+}
+.pel-rack__cord::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px 1px #5c411f9c;
+  background: #c9b48d;
+}
+.pel-rack__cord::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  bottom: 6px;
+  width: 12px;
+  height: calc(var(--cord) + 26px + 0.013 * var(--piece));
+  border: 2px solid #a28758;
+  border-bottom: none;
+  border-radius: 50% 50% 35% 35% / 7px 7px 90% 90%;
+  box-shadow: 1px 0 1px #54361f38;
+}
+
+.pel-rack__tag-head,
+.pel-rack__colors,
+.pel-rack__label,
+.pel-rack__series,
+.pel-rack__swatches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pel-rack__series,
+.pel-rack__label {
+  font: 750 11px/1.3 var(--font-body);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.pel-rack__series {
+  gap: 10px;
+  color: var(--pel-orange-ink);
+}
+.pel-rack__series span {
+  color: #655e51;
+  font-size: 10px;
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.pel-rack__series svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--pel-orange);
+  stroke: none;
+}
+.pel-rack__price {
+  font: 700 clamp(18px, 1.4vw, 22px)/1.2 var(--font-body);
+  letter-spacing: -0.03em;
+}
+/* Leave room for a two-line name and fit note so the size buttons and cart
+   stay under the pointer while customers compare different designs. */
+.pel-rack__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 12px;
+  min-height: calc(var(--title) * 1.98 + var(--summary) * 3 + var(--copy-gap));
+}
+.pel-rack__paper h2 {
+  text-transform: uppercase;
+  margin: 0;
+  font: 650 var(--title)/0.99 var(--font-display);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.pel-rack__fit {
+  margin: var(--copy-gap) 0 0;
+  font: 500 var(--summary)/1.5 var(--font-body);
+  color: #504940;
+}
+.pel-rack__colors {
+  margin: var(--tag-gap) 0;
+  border-block: 1px solid var(--rule);
+  min-height: clamp(53px, 7.3svh, 72px);
+}
+.pel-rack__label {
+  gap: 13px;
+}
+.pel-rack__label span {
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+}
+.pel-rack__label [role='alert'] {
+  color: var(--pel-orange-ink);
+  font-weight: 700;
+}
+.pel-rack__swatches {
+  gap: 4px;
+}
+.pel-rack button.pel-rack__swatch {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 42px;
+  font-size: 12px;
+}
+.pel-rack__sample,
+.pel-rack__swatch span {
+  display: block;
+  border-radius: 50%;
+  height: 25px;
+  width: 25px;
+  box-shadow: inset 0 0 0 1px #47321d26;
+}
+.pel-rack__swatch[aria-pressed='true'] span {
+  outline: 1.5px solid var(--pel-ink);
+  outline-offset: 3px;
+}
+.pel-rack__sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+  gap: 7px;
+  margin: 11px 0 var(--tag-gap);
+}
+.pel-rack__sizes button {
+  border: 1px solid #72695375;
+  border-radius: 7px;
+  font: 700 13px/1 var(--font-body);
+  height: clamp(40px, 5svh, 48px);
+  transition:
+    color 150ms,
+    background 150ms;
+}
+.pel-rack__sizes button[aria-pressed='true'] {
+  background: var(--pel-ink);
+  border-color: var(--pel-ink);
+  color: #fffdf4;
+}
+.pel-rack__sizes button:disabled {
+  opacity: 0.36;
+  cursor: default;
+  text-decoration: line-through;
+}
+.pel-rack__tag form {
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+.pel-rack button.pel-rack__add {
+  width: 100%;
+  border-radius: 100px;
+  height: clamp(48px, 6.35svh, 60px);
+  background: var(--pel-ink);
+  color: var(--pel-cream);
+  font: 700 13px/1 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: background 180ms;
+}
+.pel-rack .pel-rack__add:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pel-rack__more {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: calc(var(--tag-gap) * 0.78) auto 0;
+  width: fit-content;
+  font: 600 12px/1.4 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: inherit;
+}
+.pel-rack__more svg {
+  width: 15px;
+  height: 15px;
+}
+@media (hover: hover) {
+  .pel-rack__sizes button:enabled:hover {
+    border-color: var(--pel-ink);
+  }
+  .pel-rack__swatch:hover span {
+    outline: 1px solid;
+    outline-offset: 3px;
+  }
+  .pel-rack button.pel-rack__add:enabled:hover {
+    background: var(--pel-blue);
+  }
+  .pel-rack__more:hover {
+    color: var(--pel-orange-ink);
+  }
+}
+
+@media (max-height: 775px), (max-width: 1220px) {
+  .pel-rack[data-inspect='true'] {
+    --tag-gap: 14px;
+    --tag-width: clamp(320px, 31vw, 403px);
+    --tag-pad: 24px;
+    --cord: 32px;
+  }
+  .pel-rack__paper {
+    padding-top: 41px;
+  }
+  .pel-rack__tag {
+    --title: clamp(31px, 3vw, 40px);
+    --summary: 13px;
+    --copy-gap: 6px;
+  }
+  .pel-rack__copy {
+    margin-top: 8px;
+  }
+  .pel-rack__colors {
+    min-height: 49px;
+  }
+  .pel-rack__sizes {
+    margin-top: 8px;
+  }
+}
+
+@media (min-width: 53.01em) and (max-width: 65em) and (min-height: 33.01em) {
+  .pel-rack[data-inspect='true'] {
+    --edge: 56px;
+    --spread: min(24vw, 50vw - var(--edge) - var(--tag-width) / 2 - 14px);
+    --tag-width: clamp(300px, 34vw, 320px);
+    --cord: clamp(18px, 10vw - 67px, 32px);
+    --tag-gap: 11px;
+    --tag-pad: 18px;
+  }
+  .pel-rack[data-inspect='true'] :is(.pel-rack__prev, .pel-rack__next) {
+    width: 40px;
+    height: 40px;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__prev {
+    left: 16px;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__next {
+    right: 16px;
+  }
+  .pel-rack__tag {
+    --title: 3.2vw;
+    --summary: 12px;
+  }
+  .pel-rack__paper {
+    padding-top: 34px;
+  }
+  .pel-rack__colors {
+    min-height: 45px;
+  }
+  .pel-rack__sizes button {
+    height: 40px;
+  }
+  .pel-rack button.pel-rack__add {
+    height: 46px;
+  }
+}
+
+@media (min-width: 53.01em) and (min-height: 33.01em) and (max-height: 41em) {
+  .pel-rack[data-inspect='true'] {
+    padding-block: 21px 38px;
+    --cord: 19px;
+    --tag-gap: 10px;
+  }
+  .pel-rack .pel-rack__hint {
+    top: 100%;
+    min-height: 28px;
+  }
+  .pel-rack__tag {
+    --title: min(3vw, 32px);
+  }
+  .pel-rack__paper {
+    padding-top: 33px;
+  }
+}
+
+@media (max-width: 59.99em) and (orientation: portrait), (max-width: 53em) {
+  .pel-rack[data-inspect='true'] {
+    --piece: min(66vw, clamp(190px, 100svh - 575px, 330px));
+    --spread: 0px;
+    --shirt-offset: 0px;
+    --rail: 100vw;
+    --tag-gap: 14px;
+    --tag-pad: 22px;
+    --cord: 0px;
+    flex-direction: column;
+    padding-block: 23px;
+    justify-content: center;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__stage {
+    min-height: 0;
+    max-width: 100%;
+    mask: none;
+    overflow: visible;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__slot[data-active='true'] {
+    --photo-width: calc(1.04 * var(--piece));
+    height: calc(1.07 * var(--piece));
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__rod {
+    left: -10%;
+    width: 120%;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__close {
+    right: 15px;
+    top: -10px;
+    width: 37px;
+    height: 37px;
+  }
+  .pel-rack[data-inspect='true'] :is(.pel-rack__next, .pel-rack__prev) {
+    width: 38px;
+    height: 38px;
+    top: calc(0.57 * var(--piece) + 9px);
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__next {
+    right: 10px;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__prev {
+    left: 10px;
+  }
+  .pel-rack .pel-rack__hint {
+    top: calc(1.056 * var(--piece));
+    font-size: 11px;
+    min-height: 30px;
+    gap: 5px;
+  }
+  .pel-rack__hint svg {
+    width: 14px;
+    height: 14px;
+  }
+  .pel-rack__tag {
+    width: min(440px, 100% - 32px);
+    margin-top: calc(1.056 * var(--piece) + 31px);
+    --notch: 18px;
+    --title: clamp(22px, 6.6vw, 34px);
+    --summary: 12px;
+    --copy-gap: 5px;
+  }
+  .pel-rack__paper {
+    padding-top: 18px;
+  }
+  .pel-rack__cord {
+    display: none;
+  }
+  .pel-rack__series {
+    font-size: 10px;
+  }
+  .pel-rack__price {
+    font-size: 18px;
+  }
+  .pel-rack__copy {
+    margin-top: 7px;
+    min-height: calc(var(--title) + var(--summary) * 3 + var(--copy-gap));
+  }
+  .pel-rack__colors {
+    min-height: 44px;
+    margin-block: 11px;
+  }
+  .pel-rack__sizes {
+    margin-top: 8px;
+    gap: 6px;
+  }
+  .pel-rack__sizes button {
+    height: 40px;
+  }
+  .pel-rack button.pel-rack__add {
+    height: 46px;
+  }
+  .pel-rack__swatches {
+    gap: 0;
+  }
+  .pel-rack__label {
+    gap: 7px;
+    font-size: 10px;
+  }
+  .pel-rack__label span {
+    font-size: 12px;
+  }
+  .pel-rack__more {
+    margin-top: 12px;
+  }
+}
+
+/* Keep the controls beside the garment on short, landscape screens. */
+@media (min-width: 38em) and (max-height: 33em) {
+  .pel-rack[data-inspect='true'] {
+    --piece: min(33vw, max(185px, 79svh - 74px), 265px);
+    --rail: min(84vw, 860px);
+    --tag-width: min(39vw, 364px);
+    --spread: min(220px, 22.4vw);
+    --room: calc(50vw + var(--spread) - var(--tag-width) / 2 - 43px);
+    --shirt-offset: min(230px, 50vw - 43px - var(--room) / 2);
+    --tag-gap: 7px;
+    --tag-pad: 16px;
+    --cord: 12px;
+    flex-direction: column;
+    padding-block: 14px 26px;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__stage {
+    min-height: 0;
+    overflow: visible;
+    mask: none;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__rod {
+    width: 104%;
+    left: -2%;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__close {
+    right: 0;
+    top: -11px;
+    height: 34px;
+    width: 34px;
+  }
+  .pel-rack[data-inspect='true'] :is(.pel-rack__prev, .pel-rack__next) {
+    height: 35px;
+    width: 35px;
+    top: 42%;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__prev {
+    left: 8px;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__next {
+    right: 8px;
+  }
+  .pel-rack[data-inspect='true'] .pel-rack__slot[data-active='true'] {
+    --photo-width: var(--aligned-width);
+    height: 100%;
+  }
+  .pel-rack .pel-rack__hint {
+    top: 100%;
+    min-height: 21px;
+    font-size: 11px;
+  }
+  .pel-rack__tag {
+    --notch: 18px;
+    --title: min(2.94vw, 24px);
+    --summary: 11px;
+    --copy-gap: 5px;
+    left: var(--spread);
+    width: var(--tag-width);
+    margin-top: 17px;
+  }
+  .pel-rack__cord {
+    display: block;
+    top: 8px;
+  }
+  .pel-rack__paper {
+    padding-top: 13px;
+  }
+  .pel-rack__copy {
+    margin-top: 5px;
+    min-height: calc(var(--title) + var(--summary) * 2.6 + var(--copy-gap));
+  }
+  .pel-rack__fit {
+    line-height: 1.3;
+  }
+  .pel-rack__series {
+    font-size: 9px;
+    gap: 4px;
+  }
+  .pel-rack__series span {
+    display: none;
+  }
+  .pel-rack__price {
+    font-size: 16px;
+  }
+  .pel-rack__colors {
+    min-height: 38px;
+    margin: 6px 0;
+  }
+  .pel-rack button.pel-rack__swatch {
+    min-width: 32px;
+    min-height: 36px;
+  }
+  .pel-rack__swatch span,
+  .pel-rack__sample {
+    width: 20px;
+    height: 20px;
+  }
+  .pel-rack__sizes {
+    gap: 5px;
+    grid-template-columns: repeat(5, 1fr);
+    margin-top: 4px;
+  }
+  .pel-rack__sizes button {
+    height: 34px;
+    font-size: 11px;
+  }
+  .pel-rack button.pel-rack__add {
+    font-size: 11px;
+    height: 38px;
+  }
+  .pel-rack__more {
+    font-size: 11px;
+    margin-top: 8px;
+  }
+}
+
+@media (min-width: 38em) and (max-width: 41em) and (max-height: 33em) {
+  .pel-rack[data-inspect='true'] {
+    --tag-pad: 12px;
+    --tag-gap: 5px;
+  }
+  .pel-rack__tag {
+    --copy-gap: 3px;
+  }
+  .pel-rack__colors {
+    margin-block: 4px;
+  }
+  .pel-rack__more {
+    margin-top: 5px;
+  }
+}
+
+/* Use more of the available screen for the tee and size selection on compact
+   phones. These header adjustments apply only above the rack. */
+@media (max-width: 37.99em) and (max-height: 46em) {
+  body:has(main > .pel-rack) .pel-siteheader__inner {
+    padding-block: 5px;
+    row-gap: 1px;
+  }
+  .pel-rack {
+    min-height: calc(100svh - 132px);
+  }
+  .pel-rack[data-inspect='true'] {
+    padding-block: 16px;
+    --tag-gap: 10px;
+    --tag-pad: 16px;
+  }
+  .pel-rack__paper {
+    padding-top: 12px;
+  }
+  .pel-rack__colors {
+    margin-block: 7px;
+  }
+  .pel-rack__sizes {
+    margin-top: 6px;
+  }
+  .pel-rack__more {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 37.99em) and (max-height: 43em),
+  (min-width: 38em) and (max-height: 33em) {
+  body:has(main > .pel-rack) .pel-siteheader .pel-marquee {
+    display: none;
+  }
+  .pel-rack {
+    min-height: calc(100svh - 100px);
+  }
+}
+@media (max-width: 37.99em) and (max-height: 39em) {
+  .pel-rack[data-inspect='true'] {
+    --piece: clamp(134px, 100svh - 435px, 181px);
+    padding-block: 12px;
+  }
+  .pel-rack[data-inspect='true'] :is(.pel-rack__next, .pel-rack__prev) {
+    top: calc(0.45 * var(--piece));
+  }
+}
+
+/* Keep the horizontal rail, logo and navigation visible in phone landscape. */
+@media (min-width: 38em) and (max-height: 33em) {
+  body:has(main > .pel-rack) .pel-siteheader__inner {
+    grid-template-areas: 'links brand actions';
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 4px 16px;
+  }
+  body:has(main > .pel-rack) .pel-siteheader__links {
+    font-size: 11px;
+    gap: 12px;
+  }
+  body:has(main > .pel-rack) .pel-partner-logo__sponsor {
+    width: 128px;
+  }
+  .pel-rack {
+    min-height: calc(100svh - 53px);
+  }
+}
+
+@media (scripting: none) {
+  .pel-rack__actions,
+  .pel-rack .pel-rack__circle {
+    display: none;
+  }
+  .pel-rack noscript .pel-rack__product {
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pel-rack *,
+  .pel-rack *::before,
+  .pel-rack *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

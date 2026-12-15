@@ -6,7 +6,7 @@ const ORANGE_ITEMS = [
   'Beyond the Game',
   'Est. 2014 Key Biscayne',
   'Built by the Community',
-  'Free to Turn Up',
+  'Football with Friends',
 ];
 
 const CDN = 'https://cdn.shopify.com/s/files/1/0548/8492/5487/files/';
@@ -186,9 +186,9 @@ export function AboutPage() {
             <span>Bringing people together through the game.</span>
           </h2>
           <p className="pel-mission__body" data-reveal>
-            Since 2014 we have been putting on games in Key Biscayne and making
-            room for whoever wants to play. Every jersey, tee, and hat helps pay
-            for the next match.
+            We started playing in Key Biscayne in 2014. At our games and
+            events, friends bring friends. You might meet someone on the
+            other team and end up watching the next match together.
           </p>
           <svg className="pel-mission__cloud pel-mission__cloud--r" viewBox="0 0 100 100" aria-hidden="true">
             <path d="M50 0C54 30 70 46 100 50C70 54 54 70 50 100C46 70 30 54 0 50C30 46 46 30 50 0Z" fill="currentColor" />

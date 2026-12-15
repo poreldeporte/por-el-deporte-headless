@@ -10,13 +10,16 @@ Hydrogen stack: React Router, strict TypeScript, Tailwind, and Oxygen.
 - **Connected to the real store** `por-el-deporte.myshopify.com` (Hydrogen sales
   channel installed, storefront linked, env pulled). Live product/collection/cart
   data throughout.
-- **Homepage** built from the Claude Design source: marquees, hero, live product
-  rail, About collage, Moods, the Artisan-Hoodie Function section, testimonials,
-  and the scallop-edged footer. Scroll/entrance motion via anime.js
-  (npm-bundled, client-only, reduced-motion aware).
+- **Homepage** opens with an interactive rack sourced from Shopify's `all-tees`
+  collection. Select a tee to open Quick Shop, flip between available photos,
+  choose a color and size, and add to the Shopify cart. A static shop link
+  replaces the rack if its collection is unavailable. The community story and app link
+  lead into a selection from `all-products` that excludes the rack, the closed
+  club jersey and the Palmas kit featured in the Morning Footy segment.
+  The full 15-photo Instagram gallery closes the homepage.
 - **Commerce path works end to end**: Quick Add / product page → server-side cart
   → branded cart drawer → Shopify-hosted checkout (`checkoutUrl`).
-- **Branded across all routes**: global `PelHeader` (non-home) + `PelFooter`, and
+- **Branded across all routes**: shared `PelHeader` + `PelFooter`, and
   the collection (PLP), product (PDP), and cart pages styled to the design system.
 - **Live on Oxygen** at https://poreldeporte.com. CI checks pull requests;
   passing `main` builds deploy through the existing Oxygen connection.

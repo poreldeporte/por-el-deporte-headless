@@ -541,14 +541,12 @@ export function ProductPage({
             );
           })}
 
-          {/* Swapped with the fabric strip, which now sits below the button. The
-              line about funding the club belongs next to the decision; the
-              material claims read as a footnote, not a banner over the CTA. */}
-          <p className="pel-pdp__note">
-            {isSocks
-              ? 'One size. $10 per pair, or any 3 pairs for $25. Mix black and white; savings apply automatically in your cart.'
-              : 'Every order helps pay for the next match.'}
-          </p>
+          {isSocks && (
+            <p className="pel-pdp__note">
+              One size. $10 per pair, or any 3 pairs for $25. Mix black and white.
+              Savings apply automatically in your cart.
+            </p>
+          )}
           {sockQuote?.savings && (
             <p className="pel-pdp__note">You save <Money data={sockQuote.savings} as="span" /> on these pairs.</p>
           )}
@@ -618,7 +616,6 @@ export function ProductPage({
           )}
           <div className="pel-pdp__card-foot">
             <div>Est. 2014 Key Biscayne</div>
-            <div>Every order pays for the next match</div>
           </div>
         </div>
 

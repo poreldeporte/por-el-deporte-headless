@@ -1,4 +1,5 @@
 import {useRef, useState} from 'react';
+import {Link} from 'react-router';
 
 /**
  * The Morning Footy segment: Nico Cantor wearing the club's kit on CBS Sports
@@ -14,7 +15,7 @@ import {useRef, useState} from 'react';
 const VIDEO_SRC =
   'https://cdn.shopify.com/videos/c/o/v/26bfd648eb5146e6ad4634032a716ef9.mp4';
 
-export function AsSeenOn() {
+export function AsSeenOn({productHandle}: {productHandle: string}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -26,7 +27,10 @@ export function AsSeenOn() {
   };
 
   return (
-    <section className="pel-press" aria-label="Por El Deporte on CBS Sports Golazo Network">
+    <section
+      className="pel-press"
+      aria-label="Por El Deporte on CBS Sports Golazo Network"
+    >
       <div className="pel-press__inner">
         <div className="pel-press__head">
           {/* The network's own mark carries more weight than the words do, and
@@ -43,19 +47,22 @@ export function AsSeenOn() {
             data-reveal
           />
           <div className="pel-press__eyebrow" data-reveal>
-            Morning Footy
+            CBS Sports · Morning Footy
           </div>
           <h2 className="pel-press__title" data-reveal>
-            They Wore Ours
-            <br />
-            On Air
+            Our kit on air
           </h2>
           <p className="pel-press__sub" data-reveal>
-            Nico Cantor presented Morning Footy in our kit and explained what
-            Por El Deporte means: for the sport. Franco and Marco Viola started
-            it for the love of the game, and it became a brotherhood. Play hard,
-            shake hands after, look after the people around you.
+            Nico Cantor wore our Palmas jersey on Morning Footy and shared how a
+            group of friends in Key Biscayne became Por El Deporte.
           </p>
+          <Link
+            to={`/products/${productHandle}`}
+            className="pel-btn-outline pel-press__shop"
+            data-reveal
+          >
+            Shop the Palmas jersey <span aria-hidden="true">↗</span>
+          </Link>
         </div>
 
         <div className="pel-press__frame" data-reveal>
@@ -82,7 +89,12 @@ export function AsSeenOn() {
               onClick={start}
               aria-label="Play the Morning Footy segment, 2 minutes 46 seconds"
             >
-              <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+              <svg
+                width="30"
+                height="30"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
                 <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
               </svg>
               <span>Watch the segment</span>

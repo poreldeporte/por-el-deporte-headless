@@ -2,29 +2,19 @@ import {Suspense} from 'react';
 import {Await, Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/_index';
 import {ProductRail, ProductRailSkeleton} from '~/components/home/ProductRail';
-import {JerseyFeature} from '~/components/home/JerseyFeature';
-import {CartButton} from '~/components/home/CartButton';
+import {RackHero} from '~/components/home/RackHero';
+import {loadRack} from '~/lib/rack.server';
+import {JERSEY_HANDLE} from '~/lib/jersey';
+import rackStyles from '~/styles/rack.css?url';
 import {About} from '~/components/home/About';
-import {Moods} from '~/components/home/Moods';
-import {FunctionSection} from '~/components/home/FunctionSection';
 import {InstagramFeed} from '~/components/home/InstagramFeed';
-import {Testimonials} from '~/components/home/Testimonials';
 import {AsSeenOn} from '~/components/home/AsSeenOn';
-import {PelPartnerLogo} from '~/components/PelPartnerLogo';
+import {PelMarquee} from '~/components/PelMarquee';
 import {seoMeta, siteOrigin} from '~/lib/seo';
 import {HERO_SRC, HERO_SRCSET} from '~/lib/hero';
 
 export const links: Route.LinksFunction = () => [
-  // Moved here from root.tsx, where it preloaded this image at high priority on
-  // EVERY route — including /app, which has its own hero and never uses it.
-  {
-    rel: 'preload',
-    as: 'image',
-    href: `${HERO_SRC}&width=1600`,
-    imageSrcSet: HERO_SRCSET,
-    imageSizes: '100vw',
-    fetchPriority: 'high',
-  },
+  {rel: 'stylesheet', href: rackStyles},
 ];
 
 export const meta: Route.MetaFunction = ({matches}) => {
@@ -39,7 +29,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
       // the products, the place and the year.
       title: 'Por El Deporte | Football, Friends, Key Biscayne',
       description:
-        'Original tees, caps, hoodies and totes from our Key Biscayne club. Our new Home and Away jerseys are in production. Preorders are closed.',
+        'Meet the Key Biscayne soccer community behind Por El Deporte. Shop our clothes, see photos from our games and events, and organize your next match with our app.',
       url: origin || undefined,
       image:
         'https://cdn.shopify.com/s/files/1/0548/8492/5487/files/20241117_PorElDeporte_acajiga-26.jpg?v=1755707174&width=1200',
@@ -59,7 +49,7 @@ export const meta: Route.MetaFunction = ({matches}) => {
         url: origin || undefined,
         logo: origin ? `${origin}/icon-512.png` : undefined,
         description:
-          'A football club and clothing label from Key Biscayne, Florida, putting on games and making original kit since 2014.',
+          'A soccer community from Key Biscayne, Florida. We play together, host events, design clothes and make an app for organizing games.',
         foundingDate: '2014',
         address: {
           '@type': 'PostalAddress',
@@ -99,20 +89,26 @@ export const meta: Route.MetaFunction = ({matches}) => {
   ];
 };
 
-// The rail is merchant-controlled: point this at any collection you curate in
-// Shopify admin (e.g. a dedicated "Signature Gear" collection) to change what
-// appears here — no code change needed.
 const RAIL_COLLECTION_HANDLE = 'all-products';
+const PALMAS_HANDLE = 'kit-launch';
+const GEAR_ORDER = [
+  'artisan-ped-hoodie',
+  'por-el-deporte-cap',
+  'cafe-tote',
+  'ped-socks',
+];
 
 export async function loader({context}: Route.LoaderArgs) {
-  // The hero renders from static content, so we DON'T await the product rail.
-  // Returning the un-awaited promise lets Hydrogen stream it in after first
-  // paint (deferred data). See docs/BUILD_GUIDE.md §2.4.
+  // Start both requests together. Only the rack blocks the first paint.
+  const rack = loadRack(context.storefront).catch((error: unknown) => {
+    console.error('Unable to load the All Tees rack', error);
+    return [];
+  });
   const catalog = context.storefront
     .query(HOME_RAIL_QUERY, {
       variables: {
         handle: RAIL_COLLECTION_HANDLE,
-        first: 12,
+        first: 50,
       },
       cache: context.storefront.CacheShort(),
     })
@@ -122,224 +118,86 @@ export async function loader({context}: Route.LoaderArgs) {
       return null;
     });
 
-  return {
-    railProducts: catalog.then((data) => data?.collection?.products.nodes ?? []),
+  const pieces = await rack;
+  // The Palmas kit has its own link by the video. Leave the closed club
+  // jersey on its product page. New gear follows the featured items in
+  // collection order, without repeating anything already on the rack.
+  const skip = new Set([
+    JERSEY_HANDLE,
+    PALMAS_HANDLE,
+    ...pieces.map((p) => p.handle),
+  ]);
+  const rank = (handle: string) => {
+    const index = GEAR_ORDER.indexOf(handle);
+    return index < 0 ? GEAR_ORDER.length : index;
   };
+  const railProducts = catalog.then((data) =>
+    (data?.collection?.products.nodes ?? [])
+      .filter(
+        (item) =>
+          !skip.has(item.handle) &&
+          item.featuredImage &&
+          item.selectedOrFirstAvailableVariant?.availableForSale,
+      )
+      .sort((a, b) => rank(a.handle) - rank(b.handle))
+      .slice(0, 12),
+  );
+  return {pieces, railProducts};
 }
 
 export default function Homepage() {
-  const {railProducts} = useLoaderData<typeof loader>();
+  const {pieces, railProducts} = useLoaderData<typeof loader>();
   return (
-    <div className="pel-home">
-      <TopMarquee />
-      <Hero />
-      <OrangeMarquee />
-      <JerseyFeature />
-      <Suspense fallback={<ProductRailSkeleton />}>
-        <Await resolve={railProducts} errorElement={null}>
-          {(products) => <ProductRail products={products} />}
-        </Await>
-      </Suspense>
-      <About />
-      <Moods />
-      <FunctionSection />
-      <AsSeenOn />
-      <InstagramFeed />
-      <Testimonials />
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- *
- * Marquees — pure-CSS infinite scroll (group duplicated for a
- * seamless translateX(-50%) loop; the copy is aria-hidden).
- * ---------------------------------------------------------------- */
-
-function Spark({size = 14}: {size?: number}) {
-  return (
-    <svg
-      className="pel-marquee__star"
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      aria-hidden="true"
-    >
-      <path
-        d="M50 0C54 30 70 46 100 50C70 54 54 70 50 100C46 70 30 54 0 50C30 46 46 30 50 0Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function MarqueeRow({
-  items,
-  variant,
-  sparkSize,
-}: {
-  items: {id: string; text: string}[];
-  variant: 'blue' | 'orange';
-  sparkSize: number;
-}) {
-  const Group = ({hidden}: {hidden?: boolean}) => (
-    <div className="pel-marquee__group" aria-hidden={hidden || undefined}>
-      {items.map((item) => (
-        <span
-          key={item.id}
-          style={{display: 'inline-flex', alignItems: 'center', gap: 'inherit'}}
+    <>
+      {pieces.length ? <RackHero pieces={pieces} /> : <ShopFallback />}
+      <div className="pel-home">
+        <PelMarquee variant="orange" items={CLUB_ITEMS} />
+        <About />
+        <Suspense
+          fallback={<ProductRailSkeleton hasRack={pieces.length > 0} />}
         >
-          <span>{item.text}</span>
-          <Spark size={sparkSize} />
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <div className={`pel-marquee pel-marquee--${variant}`}>
-      <div className="pel-marquee__track">
-        <Group />
-        <Group hidden />
+          <Await resolve={railProducts} errorElement={null}>
+            {(products) => (
+              <ProductRail products={products} hasRack={pieces.length > 0} />
+            )}
+          </Await>
+        </Suspense>
+        <AsSeenOn productHandle={PALMAS_HANDLE} />
+        <InstagramFeed />
       </div>
-    </div>
+    </>
   );
 }
 
-function TopMarquee() {
-  // Duplicated phrase set fills the strip; the whole group is then mirrored
-  // (aria-hidden) so the translateX(-50%) loop is seamless.
-  const phrases = [
-    // "Building Community" and "Creating Memories" were the two most abstract
-    // lines left on the site — the same register stripped everywhere else, and
-    // missed in that sweep because they sit on their own lines here. Replaced
-    // with things the club actually does. "Beyond the Game" stays: it is the
-    // real tagline, and it also titles the About page.
-    {id: 'btg-1', text: 'Beyond the Game'},
-    {id: 'bc-1', text: 'The New Club Jersey'},
-    {id: 'cm-1', text: 'Est. 2014 Key Biscayne'},
-    {id: 'btg-2', text: 'Beyond the Game'},
-    {id: 'bc-2', text: 'The New Club Jersey'},
-    {id: 'cm-2', text: 'Est. 2014 Key Biscayne'},
-  ];
-  return <MarqueeRow items={phrases} variant="blue" sparkSize={14} />;
-}
+const CLUB_ITEMS = [
+  {id: 'club', text: 'Por El Deporte'},
+  {id: 'island', text: 'Key Biscayne, Florida'},
+  {id: 'est', text: 'Est. 2014'},
+  {id: 'motto', text: 'Beyond the Game'},
+];
 
-function OrangeMarquee() {
-  const phrases = [
-    {id: 'ship', text: 'Free Shipping on U.S. Orders'},
-    {id: 'est', text: 'Est. 2014 Key Biscayne'},
-    {id: 'jersey', text: 'The Club Jersey · Coming Soon'},
-    {id: 'shipping', text: 'Jersey preorders are closed'},
-  ];
-  return <MarqueeRow items={phrases} variant="orange" sparkSize={16} />;
-}
-
-/* ---------------------------------------------------------------- *
- * Hero — full-bleed brand image, nav overlay, headline + CTAs.
- * ---------------------------------------------------------------- */
-
-function Hero() {
+function ShopFallback() {
   return (
-    <section className="pel-hero" aria-label="Hero">
-      {/* The LCP element. It was a single fixed width=2400 JPEG with no srcset
-          and default priority, so a phone downloaded a 2400px file and the
-          browser discovered it only after parsing — 8.3s LCP on emulated 4G.
-          srcset lets Shopify's CDN serve a size that matches the viewport, and
-          fetchPriority="high" moves it to the front of the queue. Paired with
-          the preload in root.tsx links(). */}
+    <section className="pel-hero" aria-label="Club shop">
       <img
         className="pel-hero__img"
-        data-bg-fixed
-        src={`${HERO_SRC}&width=1600`}
+        src={HERO_SRC + '&width=1600'}
         srcSet={HERO_SRCSET}
         sizes="100vw"
         width={2400}
         height={1600}
         alt="Por El Deporte match day"
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
       />
       <div className="pel-hero__overlay" />
-
-      <nav className="pel-nav" aria-label="Primary">
-        <div className="pel-nav__links">
-          <Link to="/" className="is-active">
-            Home
-          </Link>
-          <Link to="/about">About</Link>
-          <Link to="/collections/all-products">Shop</Link>
-        </div>
-        <div className="pel-nav__logo">
-          <PelPartnerLogo light />
-        </div>
-        <div className="pel-nav__actions">
-          <Link to="/account" className="pel-pill pel-hide-mobile">
-            Account
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="8" r="3.4" />
-              <path d="M5.5 20c.5-3.5 3.5-5 6.5-5s6 1.5 6.5 5" />
-            </svg>
-          </Link>
-          <CartButton variant="pill" />
-        </div>
-      </nav>
-
       <div className="pel-hero__content">
-        <p className="pel-hero__release">The new club jersey · Coming soon</p>
         <h1 className="pel-hero__title">
           Football, Friends,
           <br />
           Key Biscayne
         </h1>
-        <div className="pel-hero__lede">
-          <p className="pel-hero__sub">
-            Our new jerseys are in production. Home and Away, short and long
-            sleeve. Made for everyone who makes this club.
-          </p>
-          <div className="pel-cta-row">
-            <Link to="/collections/all-products" className="pel-btn">
-              Shop the merch
-            </Link>
-            <Link
-              to="/collections/all-products"
-              className="pel-btn pel-btn--icon"
-              aria-label="Shop the merch"
-            >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M7 17L17 7M8.5 7H17v8.5" />
-              </svg>
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="pel-scroll-cue" aria-hidden="true">
-        <svg
-          width="30"
-          height="30"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M6 9l6 6 6-6" />
-        </svg>
+        <Link to="/collections/all-products" className="pel-btn">
+          Shop all merch
+        </Link>
       </div>
     </section>
   );
@@ -360,6 +218,9 @@ const HOME_RAIL_QUERY = `#graphql
       minVariantPrice {
         amount
         currencyCode
+      }
+      maxVariantPrice {
+        amount
       }
     }
     featuredImage {

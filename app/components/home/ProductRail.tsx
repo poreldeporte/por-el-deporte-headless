@@ -4,16 +4,25 @@ import {Image, Money} from '@shopify/hydrogen';
 import type {HomeRailProductFragment} from 'storefrontapi.generated';
 import {AddToCartButton} from '~/components/AddToCartButton';
 import {useAside} from '~/components/Aside';
-import {JerseyPhotos} from '~/components/product/JerseyPhotos';
-import {JERSEY_HANDLE, JERSEY_STYLES} from '~/lib/jersey';
+
+function railHeading(hasRack: boolean) {
+  return hasRack ? 'Beyond the tees' : 'Shop the collection';
+}
 
 /**
- * "Shop Our Signature Gear" — a horizontally-scrolling rail of real products.
+ * Additional gear from the Shopify catalog.
  * Data comes from the homepage loader (a Storefront API collection query).
  * The counter + prev/next arrows are client interactivity layered on after
  * hydration; the cards themselves are server-rendered for SEO.
  */
-export function ProductRail({products}: {products: HomeRailProductFragment[]}) {
+export function ProductRail({
+  products,
+  hasRack,
+}: {
+  products: HomeRailProductFragment[];
+  hasRack: boolean;
+}) {
+  const heading = railHeading(hasRack);
   const trackRef = useRef<HTMLDivElement>(null);
   const total = products.length;
   const [pos, setPos] = useState(1);
@@ -90,14 +99,10 @@ export function ProductRail({products}: {products: HomeRailProductFragment[]}) {
   if (!total) return null;
 
   return (
-    <section className="pel-rail" aria-label="Shop our signature gear">
+    <section className="pel-rail" aria-label={heading}>
       <div className="pel-rail__inner">
         <div className="pel-rail__head">
-          <h2 className="pel-rail__title">
-            Shop Our
-            <br />
-            Signature Gear
-          </h2>
+          <h2 className="pel-rail__title">{heading}</h2>
           <div className="pel-rail__nav">
             <div className="pel-rail__count" aria-live="polite">
               <b>{String(pos).padStart(2, '0')}</b>{' '}
@@ -138,11 +143,11 @@ export function ProductRail({products}: {products: HomeRailProductFragment[]}) {
 
 function RailCard({product}: {product: HomeRailProductFragment}) {
   const {open} = useAside();
-  const isJersey = product.handle === JERSEY_HANDLE;
   const to = `/products/${product.handle}`;
   const image = product.featuredImage;
   const variant = product.selectedOrFirstAvailableVariant;
-  const price = isJersey ? product.priceRange.minVariantPrice : variant?.price;
+  const {minVariantPrice, maxVariantPrice} = product.priceRange;
+  const varies = minVariantPrice.amount !== maxVariantPrice.amount;
   const available = Boolean(variant?.availableForSale);
   // Any option with more than one value is a decision the shopper has to make.
   const needsChoice = (product.options ?? []).some(
@@ -152,13 +157,7 @@ function RailCard({product}: {product: HomeRailProductFragment}) {
     <div className="pel-card">
       <Link className="pel-card__link" to={to}>
         <div className="pel-card__imgwell">
-          {isJersey ? (
-            <JerseyPhotos
-              styles={[JERSEY_STYLES[0]]}
-              view="front"
-              sizes="(min-width: 48em) 260px, 60vw"
-            />
-          ) : image ? (
+          {image ? (
             <Image
               data={image}
               className="pel-card__img"
@@ -168,22 +167,17 @@ function RailCard({product}: {product: HomeRailProductFragment}) {
           ) : null}
         </div>
         <h3 className="pel-card__title">{product.title}</h3>
-        {price ? (
-          <div className="pel-card__price">
-            {isJersey ? 'Coming soon' : <Money data={price} />}
-          </div>
-        ) : null}
+        <div className="pel-card__price">
+          {varies && <span>From&nbsp;</span>}
+          <Money data={minVariantPrice} as="span" />
+        </div>
       </Link>
       <div className="pel-card__actions">
         {/* A product with a real choice to make (a size, a colour) does not get a
             Quick Add. It used to, and it silently added whichever variant the API
             happened to return first — you asked for a tee and got a Small. Those
             send you to the page to choose instead. */}
-        {isJersey ? (
-          <Link className="pel-btn-outline" to={to}>
-            See the jerseys
-          </Link>
-        ) : needsChoice ? (
+        {needsChoice ? (
           <Link className="pel-btn-outline" to={to}>
             {available ? 'Choose Options' : 'Sold Out'}
           </Link>
@@ -195,7 +189,13 @@ function RailCard({product}: {product: HomeRailProductFragment}) {
             onClick={() => open('cart')}
             lines={
               variant
-                ? [{merchandiseId: variant.id, quantity: 1, selectedVariant: variant}]
+                ? [
+                    {
+                      merchandiseId: variant.id,
+                      quantity: 1,
+                      selectedVariant: variant,
+                    },
+                  ]
                 : []
             }
           >
@@ -207,7 +207,15 @@ function RailCard({product}: {product: HomeRailProductFragment}) {
           className="pel-icon-btn"
           aria-label={`View ${product.title}`}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
             <path d="M7 17L17 7M8.5 7H17v8.5" />
           </svg>
         </Link>
@@ -218,7 +226,15 @@ function RailCard({product}: {product: HomeRailProductFragment}) {
 
 function Arrow({dir}: {dir: 'left' | 'right'}) {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
       {dir === 'left' ? (
         <path d="M19 12H5M11 6l-6 6 6 6" />
       ) : (
@@ -229,17 +245,13 @@ function Arrow({dir}: {dir: 'left' | 'right'}) {
 }
 
 /** Streamed-in placeholder shown while the deferred rail query resolves. */
-export function ProductRailSkeleton() {
+export function ProductRailSkeleton({hasRack}: {hasRack: boolean}) {
   const cells = ['s1', 's2', 's3', 's4'];
   return (
     <section className="pel-rail" aria-hidden="true">
       <div className="pel-rail__inner">
         <div className="pel-rail__head">
-          <h2 className="pel-rail__title">
-            Shop Our
-            <br />
-            Signature Gear
-          </h2>
+          <h2 className="pel-rail__title">{railHeading(hasRack)}</h2>
         </div>
         <div className="pel-rail__track pel-rail__track--static">
           {cells.map((k) => (
