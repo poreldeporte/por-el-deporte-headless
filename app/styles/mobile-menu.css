@@ -191,7 +191,8 @@ html:has(.pel-menu[open]) {
   }
   .pel-menu__panel {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    /* Leave room for WebKit's built-in search clear button at 560px. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
     grid-template-rows: auto 1fr auto;
     column-gap: 24px;
   }
